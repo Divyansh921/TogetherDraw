@@ -1,0 +1,6 @@
+### A player inside a room, as sent to clients. Never contains the player token.
+class: Player
+fields:
+  playerId: UuidValue
+  nickname: String
+  isHost: bool

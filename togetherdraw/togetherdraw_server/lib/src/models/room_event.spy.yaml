@@ -1,0 +1,6 @@
+### Base type for everything emitted by `watchRoom`.
+### `seq` is assigned by the server per room and increases by one for every event.
+sealed: true
+class: RoomEvent
+fields:
+  seq: int

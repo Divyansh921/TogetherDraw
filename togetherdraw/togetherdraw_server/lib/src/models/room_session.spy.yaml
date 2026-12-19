@@ -1,0 +1,6 @@
+### Returned only to the player who created or joined the room.
+class: RoomSession
+fields:
+  room: Room
+  playerId: UuidValue
+  playerToken: String

@@ -1,0 +1,7 @@
+### Periodic server-clock update while a round is running.
+class: TimerSync
+extends: RoomEvent
+fields:
+  endsAtServerTimeMs: int
+  remainingMs: int
+  serverTimeMs: int

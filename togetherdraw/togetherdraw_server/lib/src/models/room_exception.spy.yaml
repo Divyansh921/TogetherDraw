@@ -1,0 +1,7 @@
+### Serializable rejection raised by the room endpoints.
+exception: RoomException
+fields:
+  error: RoomErrorCode
+  message: String
+  ### Set only for rateLimited errors.
+  retryAfterSeconds: int?

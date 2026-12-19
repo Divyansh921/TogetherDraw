@@ -1,0 +1,7 @@
+### First event on every `watchRoom` subscription: the full authoritative room.
+class: RoomSnapshot
+extends: RoomEvent
+fields:
+  room: Room
+  ### Server epoch milliseconds when this snapshot was produced.
+  serverTimeMs: int

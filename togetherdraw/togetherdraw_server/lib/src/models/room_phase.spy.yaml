@@ -1,0 +1,6 @@
+### Lifecycle phase of a room. Gameplay phases are added in later tasks.
+enum: RoomPhase
+values:
+  - lobby
+  - playing
+  - finished

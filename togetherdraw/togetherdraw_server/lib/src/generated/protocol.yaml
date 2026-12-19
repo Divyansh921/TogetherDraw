@@ -1,0 +1,8 @@
+room:
+  - createRoom:
+  - joinRoom:
+  - watchRoom:
+  - startGame:
+  - changeMode:
+  - kickPlayer:
+  - endRoom:

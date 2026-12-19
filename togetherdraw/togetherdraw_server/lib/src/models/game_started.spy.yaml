@@ -1,0 +1,7 @@
+### The host started the round. The server owns the deadline and remaining time.
+class: GameStarted
+extends: RoomEvent
+fields:
+  endsAtServerTimeMs: int
+  remainingMs: int
+  serverTimeMs: int

@@ -1,0 +1,3 @@
+### The room was ended by the host or expired. The stream closes after this event.
+class: RoomEnded
+extends: RoomEvent

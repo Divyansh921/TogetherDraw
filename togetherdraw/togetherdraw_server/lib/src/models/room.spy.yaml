@@ -1,0 +1,11 @@
+### Authoritative room state sent to clients.
+class: Room
+fields:
+  code: String
+  hostPlayerId: UuidValue
+  phase: RoomPhase
+  mode: GameMode
+  durationSeconds: int
+  players: List<Player>
+  ### Server epoch milliseconds when the current round ends. Null outside an active round.
+  endsAtServerTimeMs: int?

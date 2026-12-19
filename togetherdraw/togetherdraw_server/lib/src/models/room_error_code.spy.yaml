@@ -1,0 +1,15 @@
+### Machine-readable reason a room request was rejected.
+enum: RoomErrorCode
+values:
+  - invalidNickname
+  - invalidDuration
+  - invalidRoomCode
+  - roomNotFound
+  - roomFull
+  - gameAlreadyStarted
+  - invalidToken
+  - notHost
+  - playerNotFound
+  - cannotKickHost
+  - invalidRoomState
+  - rateLimited

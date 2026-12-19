@@ -1,0 +1,6 @@
+### The three game modes. UI labels: 1 = sharedCanvas, 2 = soloCanvasAi, 3 = pickAndGuess.
+enum: GameMode
+values:
+  - sharedCanvas
+  - soloCanvasAi
+  - pickAndGuess

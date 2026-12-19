@@ -1,0 +1,5 @@
+### The host changed the game mode in the lobby.
+class: ModeChanged
+extends: RoomEvent
+fields:
+  mode: GameMode

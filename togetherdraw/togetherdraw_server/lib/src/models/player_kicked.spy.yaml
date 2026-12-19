@@ -1,0 +1,5 @@
+### The host removed a player from the lobby.
+class: PlayerKicked
+extends: RoomEvent
+fields:
+  playerId: UuidValue

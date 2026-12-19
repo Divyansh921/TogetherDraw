@@ -1,0 +1,5 @@
+### A new player joined the lobby.
+class: PlayerJoined
+extends: RoomEvent
+fields:
+  player: Player

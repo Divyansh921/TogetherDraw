@@ -1,0 +1,5 @@
+### The server clock reached the round deadline.
+class: GameEnded
+extends: RoomEvent
+fields:
+  serverTimeMs: int
