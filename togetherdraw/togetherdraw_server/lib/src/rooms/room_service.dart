@@ -7,11 +7,14 @@ import 'package:serverpod/serverpod.dart';
 
 import '../generated/protocol.dart';
 import '../round/canvas_renderer.dart';
+import '../round/drawing_scorer.dart';
+import '../round/drawing_scoring_service.dart';
 import '../round/guess_normalizer.dart';
 import '../round/pick_and_guess_scoring.dart';
 import '../round/player_palette.dart';
 import '../round/png_validation.dart';
 import '../round/profanity_filter.dart';
+import '../round/quickdraw_classifier.dart';
 import '../round/round_scorer.dart';
 import '../round/word_list.dart';
 import 'join_rate_limiter.dart';
@@ -46,6 +49,10 @@ class RoomService {
     RoomEventPublisher? eventPublisher,
     RoundScorer? scorer,
     SoloDrawingScorer? soloScorer,
+    DrawingScorer? drawingScorer,
+    DrawingScoringService? drawingScoringService,
+    WordList? wordList,
+    RoomWordPicker? wordPicker,
     this.inactivityTimeout = roomInactivityTimeout,
     this.sweepInterval = roomSweepInterval,
     this.timerSyncInterval = roomTimerSyncInterval,
@@ -58,8 +65,23 @@ class RoomService {
        _clock = clock ?? DateTime.now,
        _joinLimiter = joinRateLimiter ?? JoinRateLimiter(clock: clock),
        _eventPublisher = eventPublisher ?? _publishToMessageCentral,
-       _scorer = scorer ?? const HeuristicRoundScorer(),
-       _soloScorer = soloScorer ?? const HeuristicSoloDrawingScorer();
+       _sharedScoring =
+           drawingScoringService ??
+           DrawingScoringService(
+             drawingScorer ??
+                 (scorer == null
+                     ? QuickDrawDrawingScorer()
+                     : LegacyRoundScorerAdapter(scorer)),
+           ),
+       _soloScoring =
+           drawingScoringService ??
+           DrawingScoringService(
+             drawingScorer ??
+                 (soloScorer == null
+                     ? QuickDrawDrawingScorer()
+                     : LegacySoloDrawingScorerAdapter(soloScorer)),
+           ),
+       _wordPicker = wordPicker ?? RoomWordPicker(wordList: wordList);
 
   /// Process-wide instance used by the endpoints. Tests may replace it to
   /// inject a fake clock, a scripted word picker or a fake scorer.
@@ -74,8 +96,9 @@ class RoomService {
   final RoomClock _clock;
   final JoinRateLimiter _joinLimiter;
   final RoomEventPublisher _eventPublisher;
-  final RoundScorer _scorer;
-  final SoloDrawingScorer _soloScorer;
+  final DrawingScoringService _sharedScoring;
+  final DrawingScoringService _soloScoring;
+  final RoomWordPicker _wordPicker;
   final Duration inactivityTimeout;
   final Duration sweepInterval;
   final Duration timerSyncInterval;
@@ -140,6 +163,9 @@ class RoomService {
     }
     _rooms.clear();
     _joinLimiter.reset();
+    _sharedScoring.reset();
+    _soloScoring.reset();
+    _wordPicker.reset();
   }
 
   // ---------------------------------------------------------------------------
@@ -434,7 +460,7 @@ class RoomService {
     final durationMs = room.durationSeconds * 1000;
     final endsAtMs = nowMs + durationMs;
     room.endsAtServerTimeMs = endsAtMs;
-    room.word = _pickWord();
+    room.word = _pickWord(room);
     room.solo = room.mode == GameMode.soloCanvasAi
         ? _SoloGameState(
             participants: [
@@ -1240,12 +1266,12 @@ class RoomService {
           png.offsetInBytes,
           png.lengthInBytes,
         );
-        try {
-          score = await _soloScorer.score(word: word, imagePng: bytes);
-        } catch (_) {
-          score = HeuristicSoloDrawingScorer.scorePng(bytes);
-        }
-        score = score.clamp(0, 100);
+        final judged = await _soloScoring.scoreForRoom(
+          roomCode: room.code,
+          png: bytes,
+          targetWord: word,
+        );
+        score = judged.score0to100.clamp(0, 100);
       }
       scored.add((
         index: i,
@@ -1288,25 +1314,14 @@ class RoomService {
     return List<UuidValue>.unmodifiable(order);
   }
 
-  /// Picks three distinct words that were never offered earlier in this game
-  /// and marks all three as used so no word repeats within the game.
-  List<String> _pickPickWords(_PickAndGuessState pick) {
-    final available = [
-      for (final word in roundWords)
-        if (!pick.usedWords.contains(word)) word,
-    ];
-    if (available.length < pickWordChoicesPerTurn) {
-      throw StateError('The word list is too small for this game.');
-    }
-    final picked = <String>[];
-    while (picked.length < pickWordChoicesPerTurn) {
-      final index = _wordRandom.nextInt(available.length);
-      final word = available.removeAt(index);
-      pick.usedWords.add(word);
-      picked.add(word);
-    }
-    return List<String>.unmodifiable(picked);
-  }
+  /// Picks three distinct words that were never picked earlier in this room
+  /// and records all three through the room-scoped word picker.
+  List<String> _pickPickWords(_RoomState room, _PickAndGuessState pick) =>
+      _wordPicker.pick(
+        roomCode: room.code,
+        count: pickWordChoicesPerTurn,
+        random: _wordRandom,
+      );
 
   /// Resets the round canvas and enters the 15 s choice window for the turn
   /// currently pointed at by [pick]. Does not emit an event.
@@ -1317,7 +1332,7 @@ class RoomService {
   ) {
     pick.stage = PickAndGuessStage.choosing;
     pick.currentDrawerId = pick.turnOrder[pick.orderIndex];
-    pick.offeredWords = _pickPickWords(pick);
+    pick.offeredWords = _pickPickWords(room, pick);
     pick.secretWord = null;
     pick.normalizedSecret = null;
     pick.correctPlayerIds.clear();
@@ -1608,7 +1623,7 @@ class RoomService {
     String word,
     List<CanvasStroke> strokes,
   ) async {
-    final result = await _buildResult(word, strokes);
+    final result = await _buildResult(room.code, word, strokes);
     // The room may have ended (or expired) while scoring was in flight.
     if (_rooms[room.code] != room || !room.finalizing) return;
     room.finalizing = false;
@@ -1618,6 +1633,7 @@ class RoomService {
   }
 
   Future<RoundResult> _buildResult(
+    String roomCode,
     String word,
     List<CanvasStroke> strokes,
   ) async {
@@ -1629,23 +1645,15 @@ class RoomService {
       artwork = renderFinalArtwork(const []);
     }
 
-    TeamScore score;
-    try {
-      score = await _scorer.score(
-        word: word,
-        imagePng: artwork.png,
-        width: artwork.width,
-        height: artwork.height,
-        strokes: strokes,
-      );
-    } catch (_) {
-      score = HeuristicRoundScorer.scoreStrokes(word: word, strokes: strokes);
-    }
-
-    final clamped = score.score.clamp(0, 100);
+    final judged = await _sharedScoring.scoreForRoom(
+      roomCode: roomCode,
+      png: artwork.png,
+      targetWord: word,
+    );
+    final clamped = judged.score0to100.clamp(0, 100);
     return RoundResult(
       score: clamped,
-      comment: singleLineComment(score.comment, word: word, score: clamped),
+      comment: singleLineComment(judged.comment, word: word, score: clamped),
       imagePng: ByteData.sublistView(artwork.png),
       imageWidth: artwork.width,
       imageHeight: artwork.height,
@@ -1839,7 +1847,9 @@ class RoomService {
   String _strokeKey(UuidValue playerId, String clientStrokeId) =>
       '${playerId.uuid}\u0000$clientStrokeId';
 
-  String _pickWord() => roundWords[_wordRandom.nextInt(roundWords.length)];
+  String _pickWord(_RoomState room) => _wordPicker
+      .pick(roomCode: room.code, count: 1, random: _wordRandom)
+      .single;
 
   int _allocateTintIndex(_RoomState room) {
     for (var i = 0; i < playerTintCount; i++) {
@@ -1862,6 +1872,9 @@ class RoomService {
     room.timer = null;
     room.finalizeTimer?.cancel();
     room.finalizeTimer = null;
+    _sharedScoring.forgetRoom(room.code);
+    _soloScoring.forgetRoom(room.code);
+    _wordPicker.forgetRoom(room.code);
   }
 
   void _expireRoom(_RoomState room) {
@@ -2069,7 +2082,6 @@ class _PickAndGuessState {
 
   final List<UuidValue> turnOrder;
   final int totalCycles;
-  final Set<String> usedWords = {};
   final Map<UuidValue, int> scores = {};
   final List<UuidValue> correctPlayerIds = [];
   final Map<UuidValue, int> lastGuessAtMs = {};

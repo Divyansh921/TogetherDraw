@@ -5,8 +5,8 @@ import 'package:test/test.dart';
 import 'package:togetherdraw_server/src/generated/protocol.dart';
 import 'package:togetherdraw_server/src/rooms/room_rules.dart';
 import 'package:togetherdraw_server/src/rooms/room_service.dart';
+import 'package:togetherdraw_server/src/round/drawing_scorer.dart';
 import 'package:togetherdraw_server/src/round/png_validation.dart';
-import 'package:togetherdraw_server/src/round/round_scorer.dart';
 import 'package:togetherdraw_server/src/round/word_list.dart';
 
 import '../support/test_support.dart';
@@ -29,37 +29,34 @@ Uint8List _pngOfLength(int length, {int fill = 7}) {
 
 ByteData _byteData(Uint8List bytes) => ByteData.sublistView(bytes);
 
-class _LengthScorer implements SoloDrawingScorer {
-  final List<({String word, Uint8List imagePng})> calls = [];
+class _ScriptedDrawingScorer implements DrawingScorer {
+  _ScriptedDrawingScorer({List<int> scores = const [41]})
+    : _scores = List<int>.of(scores);
+
+  final List<int> _scores;
+  int failTimes = 0;
+  final List<({String targetWord, Uint8List png})> calls = [];
+  int _index = 0;
 
   @override
-  Future<int> score({required String word, required Uint8List imagePng}) async {
-    calls.add((word: word, imagePng: imagePng));
-    return (imagePng.length - 100).clamp(0, 100);
-  }
-}
-
-class _ThrowingScorer implements SoloDrawingScorer {
-  const _ThrowingScorer();
-
-  @override
-  Future<int> score({required String word, required Uint8List imagePng}) =>
+  Future<ScoreResult> score(Uint8List png, String targetWord) async {
+    calls.add((targetWord: targetWord, png: Uint8List.fromList(png)));
+    if (failTimes > 0) {
+      failTimes--;
       throw StateError('scorer down');
-}
-
-class _FixedScoreScorer implements SoloDrawingScorer {
-  const _FixedScoreScorer(this.value);
-
-  final int value;
-
-  @override
-  Future<int> score({required String word, required Uint8List imagePng}) async =>
-      value;
+    }
+    final value = _scores.isEmpty ? 41 : _scores[_index++ % _scores.length];
+    return ScoreResult(
+      score0to100: value,
+      comment: 'Scored $value for "$targetWord"',
+      confidence: 0.9,
+    );
+  }
 }
 
 class _Harness {
   _Harness({
-    SoloDrawingScorer? soloScorer,
+    DrawingScorer? scorer,
     Duration timerSyncInterval = const Duration(seconds: 1),
     bool enableTimers = false,
     List<int> wordScript = const [5],
@@ -69,7 +66,7 @@ class _Harness {
       clock: clock,
       wordRandom: ScriptedRandom(wordScript),
       eventPublisher: events.call,
-      soloScorer: soloScorer ?? _LengthScorer(),
+      drawingScorer: scorer ?? _ScriptedDrawingScorer(),
       timerSyncInterval: timerSyncInterval,
       enableTimers: enableTimers,
     );
@@ -127,8 +124,7 @@ void main() {
     test(
       'starts with one shared word for everyone and keeps strokes private',
       () {
-        final scorer = _LengthScorer();
-        final h = _Harness(soloScorer: scorer);
+        final h = _Harness();
         final host = h.createHost();
         final guest = h.join(host.room.code, 'Guest', _guestIp);
 
@@ -136,7 +132,10 @@ void main() {
 
         final started = h.events.events.whereType<GameStarted>().single;
         expect(started.word, roundWords[5]);
-        expect(started.endsAtServerTimeMs, h.clock.now().millisecondsSinceEpoch + 60000);
+        expect(
+          started.endsAtServerTimeMs,
+          h.clock.now().millisecondsSinceEpoch + 60000,
+        );
 
         final hostSnap = h.snapshot(host);
         final guestSnap = h.snapshot(guest);
@@ -209,7 +208,10 @@ void main() {
         );
         expect(snap.word, 'moon');
         expect(snap.gallery, isEmpty);
-        expect(h.snapshot(guest).room.uploadWindowEndsAtServerTimeMs, startMs + 65000);
+        expect(
+          h.snapshot(guest).room.uploadWindowEndsAtServerTimeMs,
+          startMs + 65000,
+        );
       },
     );
 
@@ -281,16 +283,16 @@ void main() {
     test(
       'scores uploads on the server, marks missing uploads as no submission with score 0, and sorts the gallery lowest to highest',
       () async {
-        final scorer = _LengthScorer();
-        final h = _Harness(soloScorer: scorer);
+        final scorer = _ScriptedDrawingScorer(scores: [3, 2]);
+        final h = _Harness(scorer: scorer);
         final host = h.createHost();
         final guest = h.join(host.room.code, 'Guest', _guestIp);
         final third = h.join(host.room.code, 'Third', _thirdIp);
         h.start(host);
         h.reachDeadline(host);
 
-        final hostPng = _pngOfLength(103, fill: 1);
-        final guestPng = _pngOfLength(102, fill: 2);
+        final hostPng = sampleDrawingPng(seed: 1);
+        final guestPng = sampleDrawingPng(seed: 2);
         h.upload(host, hostPng);
         h.upload(guest, guestPng);
         // Third uploads nothing.
@@ -317,7 +319,11 @@ void main() {
         ]);
         expect(ready.entries.map((e) => e.score), [0, 2, 3]);
         expect(ready.entries.map((e) => e.noSubmission), [true, false, false]);
-        expect(ready.entries.map((e) => e.nickname), ['Third', 'Guest', 'Host']);
+        expect(ready.entries.map((e) => e.nickname), [
+          'Third',
+          'Guest',
+          'Host',
+        ]);
         expect(ready.entries[0].imagePng, isNull);
         expect(ready.entries[1].imagePng, isNotNull);
         expect(
@@ -334,8 +340,8 @@ void main() {
           ),
           hostPng,
         );
-        expect(scorer.calls.map((c) => c.word), ['moon', 'moon']);
-        expect(scorer.calls.map((c) => c.imagePng), [hostPng, guestPng]);
+        expect(scorer.calls.map((c) => c.targetWord), ['moon', 'moon']);
+        expect(scorer.calls.map((c) => c.png), [hostPng, guestPng]);
 
         // Another settle must not score or emit again.
         final afterSnap = h.snapshot(host);
@@ -344,52 +350,78 @@ void main() {
         expect(afterSnap.gallery.map((e) => e.score), [0, 2, 3]);
         expect(afterSnap.gallery.first.noSubmission, isTrue);
         expect(afterSnap.room.uploadWindowEndsAtServerTimeMs, isNull);
-        expect(() => h.upload(third, _validPng), throwsRoomError(RoomErrorCode.uploadClosed));
+        expect(
+          () => h.upload(third, _validPng),
+          throwsRoomError(RoomErrorCode.uploadClosed),
+        );
       },
     );
 
-    test('clamps scores to 0..100 and falls back to the heuristic if the scorer throws', () async {
-      final h = _Harness(soloScorer: const _FixedScoreScorer(150));
-      final host = h.createHost();
-      h.start(host);
-      h.reachDeadline(host);
-      h.upload(host, _validPng);
-      h.closeUploadWindow(host);
-      await _flushAsync();
-      expect(
-        h.events.events.whereType<SoloGalleryReady>().single.entries.single.score,
-        100,
-      );
+    test(
+      'clamps scores, gates blank drawings at zero in code and falls back to a neutral score after retrying a failing scorer',
+      () async {
+        final h = _Harness(scorer: _ScriptedDrawingScorer(scores: [150]));
+        final host = h.createHost();
+        h.start(host);
+        h.reachDeadline(host);
+        h.upload(host, sampleDrawingPng(seed: 3));
+        h.closeUploadWindow(host);
+        await _flushAsync();
+        expect(
+          h.events.events
+              .whereType<SoloGalleryReady>()
+              .single
+              .entries
+              .single
+              .score,
+          100,
+        );
 
-      final h2 = _Harness(soloScorer: const _FixedScoreScorer(-7));
-      final host2 = h2.createHost();
-      final guest2 = h2.join(host2.room.code, 'Guest', _guestIp);
-      h2.start(host2);
-      h2.reachDeadline(host2);
-      h2.upload(host2, _validPng);
-      h2.upload(guest2, _validPng);
-      h2.closeUploadWindow(host2);
-      await _flushAsync();
-      expect(
-        h2.events.events.whereType<SoloGalleryReady>().single.entries.map((e) => e.score),
-        [0, 0],
-      );
+        final h2 = _Harness(scorer: _ScriptedDrawingScorer(scores: [-7]));
+        final host2 = h2.createHost();
+        final guest2 = h2.join(host2.room.code, 'Guest', _guestIp);
+        h2.start(host2);
+        h2.reachDeadline(host2);
+        h2.upload(host2, sampleDrawingPng(seed: 4));
+        h2.upload(guest2, sampleDrawingPng(seed: 5));
+        h2.closeUploadWindow(host2);
+        await _flushAsync();
+        expect(
+          h2.events.events.whereType<SoloGalleryReady>().single.entries.map(
+            (e) => e.score,
+          ),
+          [0, 0],
+        );
 
-      final h3 = _Harness(soloScorer: const _ThrowingScorer());
-      final host3 = h3.createHost();
-      h3.start(host3);
-      h3.reachDeadline(host3);
-      h3.upload(host3, _validPng);
-      h3.closeUploadWindow(host3);
-      await _flushAsync();
-      final score = h3.events.events
-          .whereType<SoloGalleryReady>()
-          .single
-          .entries
-          .single
-          .score;
-      expect(score, inInclusiveRange(1, 100));
-    });
+        final failingScorer = _ScriptedDrawingScorer()..failTimes = 99;
+        final h3 = _Harness(scorer: failingScorer);
+        final host3 = h3.createHost();
+        h3.start(host3);
+        h3.reachDeadline(host3);
+        h3.upload(host3, sampleDrawingPng(seed: 6));
+        h3.closeUploadWindow(host3);
+        await _flushAsync();
+        final ready3 = h3.events.events.whereType<SoloGalleryReady>().single;
+        expect(ready3.entries.single.score, 50);
+        expect(ready3.entries.single.noSubmission, isFalse);
+        // The guard tried once and retried once before the neutral fallback.
+        expect(failingScorer.calls, hasLength(2));
+
+        // A blank uploaded PNG is gated to 0 in code before the scorer runs.
+        final blankScorer = _ScriptedDrawingScorer(scores: [95]);
+        final h4 = _Harness(scorer: blankScorer);
+        final host4 = h4.createHost();
+        h4.start(host4);
+        h4.reachDeadline(host4);
+        h4.upload(host4, blankDrawingPng());
+        h4.closeUploadWindow(host4);
+        await _flushAsync();
+        final ready4 = h4.events.events.whereType<SoloGalleryReady>().single;
+        expect(ready4.entries.single.score, 0);
+        expect(ready4.entries.single.noSubmission, isFalse);
+        expect(blankScorer.calls, isEmpty);
+      },
+    );
 
     test('rejects uploads in shared-canvas rooms and unknown tokens', () {
       final h = _Harness();
@@ -418,7 +450,10 @@ void main() {
       expect(hasPngSignature(_validPng), isTrue);
       expect(hasPngSignature(Uint8List.fromList(pngSignature)), isTrue);
       expect(hasPngSignature(Uint8List(0)), isFalse);
-      expect(hasPngSignature(Uint8List.fromList(pngSignature.sublist(0, 7))), isFalse);
+      expect(
+        hasPngSignature(Uint8List.fromList(pngSignature.sublist(0, 7))),
+        isFalse,
+      );
       final jpeg = Uint8List.fromList([0xFF, 0xD8, 0xFF, 0xE0, 0, 0, 0, 0]);
       expect(hasPngSignature(jpeg), isFalse);
       final badLast = Uint8List.fromList([...pngSignature.sublist(0, 7), 0]);

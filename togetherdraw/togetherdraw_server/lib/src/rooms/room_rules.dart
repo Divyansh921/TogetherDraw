@@ -59,6 +59,18 @@ const Duration guessRateLimitWindow = Duration(seconds: 1);
 /// Number of words offered privately to the drawer each turn.
 const int pickWordChoicesPerTurn = 3;
 
+/// Maximum length of a single scoring comment sent to clients.
+const int maxScoringCommentLength = 80;
+
+/// Timeout for one drawing-scoring attempt (before one retry).
+const Duration drawingScoringTimeout = Duration(seconds: 10);
+
+/// Maximum scorer calls (including retries) allowed for one room.
+const int maxDrawingScoringCallsPerRoom = 24;
+
+/// Maximum distinct cached scoring results kept for one room.
+const int maxDrawingScoringCacheEntriesPerRoom = 24;
+
 /// Channel carrying all `RoomEvent`s for one room code.
 String roomChannel(String code) => 'togetherdraw.room.$code';
 

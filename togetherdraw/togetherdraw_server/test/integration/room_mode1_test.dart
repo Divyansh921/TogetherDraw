@@ -7,7 +7,7 @@ import 'package:test/test.dart';
 import 'package:togetherdraw_server/src/generated/protocol.dart';
 import 'package:togetherdraw_server/src/rooms/room_rules.dart';
 import 'package:togetherdraw_server/src/rooms/room_service.dart';
-import 'package:togetherdraw_server/src/round/round_scorer.dart';
+import 'package:togetherdraw_server/src/round/drawing_scorer.dart';
 import 'package:togetherdraw_server/src/round/word_list.dart';
 
 import '../support/test_support.dart';
@@ -31,17 +31,16 @@ StrokeBatchInput _batch({
   isFinal: isFinal,
 );
 
-class _FixedScorer implements RoundScorer {
+class _FixedScorer implements DrawingScorer {
   const _FixedScorer();
 
   @override
-  Future<TeamScore> score({
-    required String word,
-    required Uint8List imagePng,
-    required int width,
-    required int height,
-    required List<CanvasStroke> strokes,
-  }) async => const TeamScore(score: 91, comment: 'Lovely moon\nfor the team');
+  Future<ScoreResult> score(Uint8List png, String targetWord) async =>
+      const ScoreResult(
+        score0to100: 91,
+        comment: 'Lovely moon\nfor the team',
+        confidence: 0.9,
+      );
 }
 
 void main() {
@@ -389,7 +388,7 @@ void main() {
         final service = buildService(
           clock: clock,
           wordRandom: ScriptedRandom([5]),
-          scorer: const _FixedScorer(),
+          drawingScorer: const _FixedScorer(),
           eventPublisher: (code, event) =>
               Serverpod.instance.server.messageCentral.postMessage(
                 roomChannel(code),

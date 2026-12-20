@@ -3,6 +3,9 @@ import 'dart:typed_data';
 
 import '../generated/protocol.dart';
 
+import 'drawing_scorer.dart';
+import 'png_image.dart';
+
 /// A team score for one finished round.
 class TeamScore {
   const TeamScore({required this.score, required this.comment});
@@ -125,6 +128,55 @@ class HeuristicSoloDrawingScorer implements SoloDrawingScorer {
     if (width == height && width >= 128) return 20;
     if (width == height && width >= 32) return 10;
     return 5;
+  }
+}
+
+/// Adapts the original Mode 1 [RoundScorer] seam to the drawing-scoring
+/// pipeline so older integrations keep working through the same guard,
+/// blank gate, caching and neutral fallback.
+class LegacyRoundScorerAdapter implements DrawingScorer {
+  const LegacyRoundScorerAdapter(this._scorer);
+
+  final RoundScorer _scorer;
+
+  @override
+  Future<ScoreResult> score(Uint8List png, String targetWord) async {
+    final dimensions = decodePng(png);
+    final result = await _scorer.score(
+      word: targetWord,
+      imagePng: png,
+      width: dimensions.width,
+      height: dimensions.height,
+      strokes: const [],
+    );
+    final score = result.score.clamp(0, 100);
+    final comment = result.comment.trim().isEmpty
+        ? 'Team scored $score out of 100 for "$targetWord".'
+        : result.comment;
+    return ScoreResult(
+      score0to100: score,
+      comment: comment,
+      confidence: 0.5,
+    );
+  }
+}
+
+/// Adapts the original Mode 2 [SoloDrawingScorer] seam to the drawing-scoring
+/// pipeline (blank gate, timeout, cache, cap and neutral fallback included).
+class LegacySoloDrawingScorerAdapter implements DrawingScorer {
+  const LegacySoloDrawingScorerAdapter(this._scorer);
+
+  final SoloDrawingScorer _scorer;
+
+  @override
+  Future<ScoreResult> score(Uint8List png, String targetWord) async {
+    final value = await _scorer.score(word: targetWord, imagePng: png);
+    final score = value.clamp(0, 100);
+    return ScoreResult(
+      score0to100: score,
+      comment: 'Scored $score out of 100 for "$targetWord".',
+      confidence: 0.5,
+    );
   }
 }
 

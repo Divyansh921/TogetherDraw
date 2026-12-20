@@ -1,0 +1,1502 @@
+[
+  {
+    "word": "apple",
+    "category": "food",
+    "difficulty": "easy"
+  },
+  {
+    "word": "banana",
+    "category": "food",
+    "difficulty": "easy"
+  },
+  {
+    "word": "house",
+    "category": "home",
+    "difficulty": "easy"
+  },
+  {
+    "word": "tree",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "word": "sun",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "word": "moon",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "word": "star",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "word": "cat",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "dog",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "fish",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "airplane",
+    "category": "vehicles",
+    "difficulty": "medium"
+  },
+  {
+    "word": "alarm clock",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "ambulance",
+    "category": "vehicles",
+    "difficulty": "medium"
+  },
+  {
+    "word": "ant",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "anvil",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "arm",
+    "category": "body",
+    "difficulty": "easy"
+  },
+  {
+    "word": "asparagus",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "backpack",
+    "category": "clothing",
+    "difficulty": "medium"
+  },
+  {
+    "word": "bandage",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "barn",
+    "category": "places",
+    "difficulty": "easy"
+  },
+  {
+    "word": "baseball",
+    "category": "sports",
+    "difficulty": "medium"
+  },
+  {
+    "word": "baseball bat",
+    "category": "sports",
+    "difficulty": "medium"
+  },
+  {
+    "word": "basket",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "basketball",
+    "category": "sports",
+    "difficulty": "medium"
+  },
+  {
+    "word": "bat",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "bathtub",
+    "category": "home",
+    "difficulty": "easy"
+  },
+  {
+    "word": "beach",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "word": "bear",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "beard",
+    "category": "body",
+    "difficulty": "easy"
+  },
+  {
+    "word": "bed",
+    "category": "home",
+    "difficulty": "easy"
+  },
+  {
+    "word": "bee",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "belt",
+    "category": "clothing",
+    "difficulty": "easy"
+  },
+  {
+    "word": "bench",
+    "category": "home",
+    "difficulty": "easy"
+  },
+  {
+    "word": "bicycle",
+    "category": "vehicles",
+    "difficulty": "easy"
+  },
+  {
+    "word": "binoculars",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "bird",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "birthday cake",
+    "category": "food",
+    "difficulty": "medium"
+  },
+  {
+    "word": "blackberry",
+    "category": "food",
+    "difficulty": "medium"
+  },
+  {
+    "word": "blueberry",
+    "category": "food",
+    "difficulty": "medium"
+  },
+  {
+    "word": "book",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "boomerang",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "bottlecap",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "bowtie",
+    "category": "clothing",
+    "difficulty": "easy"
+  },
+  {
+    "word": "bracelet",
+    "category": "clothing",
+    "difficulty": "medium"
+  },
+  {
+    "word": "brain",
+    "category": "body",
+    "difficulty": "easy"
+  },
+  {
+    "word": "bread",
+    "category": "food",
+    "difficulty": "easy"
+  },
+  {
+    "word": "bridge",
+    "category": "places",
+    "difficulty": "easy"
+  },
+  {
+    "word": "broccoli",
+    "category": "food",
+    "difficulty": "medium"
+  },
+  {
+    "word": "broom",
+    "category": "home",
+    "difficulty": "easy"
+  },
+  {
+    "word": "bucket",
+    "category": "home",
+    "difficulty": "easy"
+  },
+  {
+    "word": "bulldozer",
+    "category": "vehicles",
+    "difficulty": "medium"
+  },
+  {
+    "word": "bus",
+    "category": "vehicles",
+    "difficulty": "easy"
+  },
+  {
+    "word": "bush",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "word": "butterfly",
+    "category": "animals",
+    "difficulty": "medium"
+  },
+  {
+    "word": "cactus",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "word": "cake",
+    "category": "food",
+    "difficulty": "easy"
+  },
+  {
+    "word": "calculator",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "calendar",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "camel",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "camera",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "campfire",
+    "category": "nature",
+    "difficulty": "medium"
+  },
+  {
+    "word": "candle",
+    "category": "home",
+    "difficulty": "easy"
+  },
+  {
+    "word": "canoe",
+    "category": "vehicles",
+    "difficulty": "easy"
+  },
+  {
+    "word": "car",
+    "category": "vehicles",
+    "difficulty": "easy"
+  },
+  {
+    "word": "carrot",
+    "category": "food",
+    "difficulty": "easy"
+  },
+  {
+    "word": "castle",
+    "category": "places",
+    "difficulty": "easy"
+  },
+  {
+    "word": "cello",
+    "category": "music",
+    "difficulty": "easy"
+  },
+  {
+    "word": "cell phone",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "chair",
+    "category": "home",
+    "difficulty": "easy"
+  },
+  {
+    "word": "chandelier",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "circle",
+    "category": "shapes",
+    "difficulty": "easy"
+  },
+  {
+    "word": "clarinet",
+    "category": "music",
+    "difficulty": "medium"
+  },
+  {
+    "word": "clock",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "cloud",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "word": "coffee cup",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "compass",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "computer",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "cookie",
+    "category": "food",
+    "difficulty": "easy"
+  },
+  {
+    "word": "couch",
+    "category": "home",
+    "difficulty": "easy"
+  },
+  {
+    "word": "cow",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "crab",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "crayon",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "crocodile",
+    "category": "animals",
+    "difficulty": "medium"
+  },
+  {
+    "word": "crown",
+    "category": "clothing",
+    "difficulty": "easy"
+  },
+  {
+    "word": "cruise ship",
+    "category": "vehicles",
+    "difficulty": "medium"
+  },
+  {
+    "word": "cup",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "diamond",
+    "category": "shapes",
+    "difficulty": "easy"
+  },
+  {
+    "word": "dishwasher",
+    "category": "home",
+    "difficulty": "medium"
+  },
+  {
+    "word": "dolphin",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "donut",
+    "category": "food",
+    "difficulty": "easy"
+  },
+  {
+    "word": "door",
+    "category": "home",
+    "difficulty": "easy"
+  },
+  {
+    "word": "dragon",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "dresser",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "drill",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "drums",
+    "category": "music",
+    "difficulty": "easy"
+  },
+  {
+    "word": "duck",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "dumbbell",
+    "category": "sports",
+    "difficulty": "medium"
+  },
+  {
+    "word": "ear",
+    "category": "body",
+    "difficulty": "easy"
+  },
+  {
+    "word": "elbow",
+    "category": "body",
+    "difficulty": "easy"
+  },
+  {
+    "word": "elephant",
+    "category": "animals",
+    "difficulty": "medium"
+  },
+  {
+    "word": "envelope",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "eraser",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "eye",
+    "category": "body",
+    "difficulty": "easy"
+  },
+  {
+    "word": "eyeglasses",
+    "category": "clothing",
+    "difficulty": "medium"
+  },
+  {
+    "word": "face",
+    "category": "body",
+    "difficulty": "easy"
+  },
+  {
+    "word": "fan",
+    "category": "home",
+    "difficulty": "easy"
+  },
+  {
+    "word": "feather",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "word": "fence",
+    "category": "home",
+    "difficulty": "easy"
+  },
+  {
+    "word": "finger",
+    "category": "body",
+    "difficulty": "easy"
+  },
+  {
+    "word": "fire hydrant",
+    "category": "places",
+    "difficulty": "medium"
+  },
+  {
+    "word": "fireplace",
+    "category": "home",
+    "difficulty": "medium"
+  },
+  {
+    "word": "firetruck",
+    "category": "vehicles",
+    "difficulty": "medium"
+  },
+  {
+    "word": "flamingo",
+    "category": "animals",
+    "difficulty": "medium"
+  },
+  {
+    "word": "flashlight",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "flip flops",
+    "category": "clothing",
+    "difficulty": "medium"
+  },
+  {
+    "word": "floor lamp",
+    "category": "home",
+    "difficulty": "medium"
+  },
+  {
+    "word": "flower",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "word": "flying saucer",
+    "category": "vehicles",
+    "difficulty": "medium"
+  },
+  {
+    "word": "foot",
+    "category": "body",
+    "difficulty": "easy"
+  },
+  {
+    "word": "fork",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "frog",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "frying pan",
+    "category": "food",
+    "difficulty": "medium"
+  },
+  {
+    "word": "garden",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "giraffe",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "golf club",
+    "category": "sports",
+    "difficulty": "medium"
+  },
+  {
+    "word": "grapes",
+    "category": "food",
+    "difficulty": "easy"
+  },
+  {
+    "word": "grass",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "word": "guitar",
+    "category": "music",
+    "difficulty": "easy"
+  },
+  {
+    "word": "hamburger",
+    "category": "food",
+    "difficulty": "medium"
+  },
+  {
+    "word": "hammer",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "hand",
+    "category": "body",
+    "difficulty": "easy"
+  },
+  {
+    "word": "harp",
+    "category": "music",
+    "difficulty": "easy"
+  },
+  {
+    "word": "hat",
+    "category": "clothing",
+    "difficulty": "easy"
+  },
+  {
+    "word": "headphones",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "hedgehog",
+    "category": "animals",
+    "difficulty": "medium"
+  },
+  {
+    "word": "helicopter",
+    "category": "vehicles",
+    "difficulty": "medium"
+  },
+  {
+    "word": "helmet",
+    "category": "clothing",
+    "difficulty": "easy"
+  },
+  {
+    "word": "hockey puck",
+    "category": "sports",
+    "difficulty": "medium"
+  },
+  {
+    "word": "hockey stick",
+    "category": "sports",
+    "difficulty": "medium"
+  },
+  {
+    "word": "horse",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "hospital",
+    "category": "places",
+    "difficulty": "medium"
+  },
+  {
+    "word": "hot air balloon",
+    "category": "vehicles",
+    "difficulty": "medium"
+  },
+  {
+    "word": "hot dog",
+    "category": "food",
+    "difficulty": "easy"
+  },
+  {
+    "word": "hot tub",
+    "category": "home",
+    "difficulty": "medium"
+  },
+  {
+    "word": "hourglass",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "house plant",
+    "category": "nature",
+    "difficulty": "medium"
+  },
+  {
+    "word": "hurricane",
+    "category": "nature",
+    "difficulty": "medium"
+  },
+  {
+    "word": "ice cream",
+    "category": "food",
+    "difficulty": "medium"
+  },
+  {
+    "word": "jacket",
+    "category": "clothing",
+    "difficulty": "medium"
+  },
+  {
+    "word": "kangaroo",
+    "category": "animals",
+    "difficulty": "medium"
+  },
+  {
+    "word": "key",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "keyboard",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "knee",
+    "category": "body",
+    "difficulty": "easy"
+  },
+  {
+    "word": "knife",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "ladder",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "lantern",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "laptop",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "leaf",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "word": "leg",
+    "category": "body",
+    "difficulty": "easy"
+  },
+  {
+    "word": "light bulb",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "lighthouse",
+    "category": "places",
+    "difficulty": "medium"
+  },
+  {
+    "word": "lightning",
+    "category": "nature",
+    "difficulty": "medium"
+  },
+  {
+    "word": "lion",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "lobster",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "lollipop",
+    "category": "food",
+    "difficulty": "medium"
+  },
+  {
+    "word": "mailbox",
+    "category": "home",
+    "difficulty": "medium"
+  },
+  {
+    "word": "map",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "megaphone",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "mermaid",
+    "category": "fantasy",
+    "difficulty": "easy"
+  },
+  {
+    "word": "microphone",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "microwave",
+    "category": "home",
+    "difficulty": "medium"
+  },
+  {
+    "word": "monkey",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "motorbike",
+    "category": "vehicles",
+    "difficulty": "medium"
+  },
+  {
+    "word": "mountain",
+    "category": "nature",
+    "difficulty": "medium"
+  },
+  {
+    "word": "mouse",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "mouth",
+    "category": "body",
+    "difficulty": "easy"
+  },
+  {
+    "word": "mug",
+    "category": "food",
+    "difficulty": "easy"
+  },
+  {
+    "word": "mushroom",
+    "category": "food",
+    "difficulty": "medium"
+  },
+  {
+    "word": "nail",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "necklace",
+    "category": "clothing",
+    "difficulty": "medium"
+  },
+  {
+    "word": "nose",
+    "category": "body",
+    "difficulty": "easy"
+  },
+  {
+    "word": "ocean",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "word": "octopus",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "onion",
+    "category": "food",
+    "difficulty": "easy"
+  },
+  {
+    "word": "oven",
+    "category": "home",
+    "difficulty": "easy"
+  },
+  {
+    "word": "owl",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "paintbrush",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "palm tree",
+    "category": "nature",
+    "difficulty": "medium"
+  },
+  {
+    "word": "panda",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "pants",
+    "category": "clothing",
+    "difficulty": "easy"
+  },
+  {
+    "word": "paper clip",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "parachute",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "parrot",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "peanut",
+    "category": "food",
+    "difficulty": "easy"
+  },
+  {
+    "word": "pear",
+    "category": "food",
+    "difficulty": "easy"
+  },
+  {
+    "word": "peas",
+    "category": "food",
+    "difficulty": "easy"
+  },
+  {
+    "word": "pencil",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "penguin",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "piano",
+    "category": "music",
+    "difficulty": "easy"
+  },
+  {
+    "word": "pickup truck",
+    "category": "vehicles",
+    "difficulty": "medium"
+  },
+  {
+    "word": "picture frame",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "pig",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "pillow",
+    "category": "home",
+    "difficulty": "medium"
+  },
+  {
+    "word": "pineapple",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "pizza",
+    "category": "food",
+    "difficulty": "easy"
+  },
+  {
+    "word": "pliers",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "police car",
+    "category": "vehicles",
+    "difficulty": "medium"
+  },
+  {
+    "word": "pond",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "word": "pool",
+    "category": "home",
+    "difficulty": "easy"
+  },
+  {
+    "word": "popsicle",
+    "category": "food",
+    "difficulty": "medium"
+  },
+  {
+    "word": "postcard",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "potato",
+    "category": "food",
+    "difficulty": "easy"
+  },
+  {
+    "word": "rabbit",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "raccoon",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "radio",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "rain",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "word": "rainbow",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "word": "rake",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "rhinoceros",
+    "category": "animals",
+    "difficulty": "medium"
+  },
+  {
+    "word": "river",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "word": "roller coaster",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "rollerskates",
+    "category": "vehicles",
+    "difficulty": "medium"
+  },
+  {
+    "word": "sailboat",
+    "category": "vehicles",
+    "difficulty": "medium"
+  },
+  {
+    "word": "sandwich",
+    "category": "food",
+    "difficulty": "medium"
+  },
+  {
+    "word": "saw",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "saxophone",
+    "category": "music",
+    "difficulty": "medium"
+  },
+  {
+    "word": "school bus",
+    "category": "vehicles",
+    "difficulty": "medium"
+  },
+  {
+    "word": "scissors",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "screwdriver",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "see saw",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "shark",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "sheep",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "shoe",
+    "category": "clothing",
+    "difficulty": "easy"
+  },
+  {
+    "word": "shorts",
+    "category": "clothing",
+    "difficulty": "easy"
+  },
+  {
+    "word": "shovel",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "sink",
+    "category": "home",
+    "difficulty": "easy"
+  },
+  {
+    "word": "skateboard",
+    "category": "sports",
+    "difficulty": "medium"
+  },
+  {
+    "word": "skyscraper",
+    "category": "places",
+    "difficulty": "medium"
+  },
+  {
+    "word": "sleeping bag",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "smiley face",
+    "category": "body",
+    "difficulty": "medium"
+  },
+  {
+    "word": "snail",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "snake",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "snorkel",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "snowflake",
+    "category": "nature",
+    "difficulty": "medium"
+  },
+  {
+    "word": "snowman",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "soccer ball",
+    "category": "sports",
+    "difficulty": "medium"
+  },
+  {
+    "word": "sock",
+    "category": "clothing",
+    "difficulty": "easy"
+  },
+  {
+    "word": "speedboat",
+    "category": "vehicles",
+    "difficulty": "medium"
+  },
+  {
+    "word": "spider",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "spoon",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "square",
+    "category": "shapes",
+    "difficulty": "easy"
+  },
+  {
+    "word": "squirrel",
+    "category": "animals",
+    "difficulty": "medium"
+  },
+  {
+    "word": "stairs",
+    "category": "home",
+    "difficulty": "easy"
+  },
+  {
+    "word": "steak",
+    "category": "food",
+    "difficulty": "easy"
+  },
+  {
+    "word": "stereo",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "stop sign",
+    "category": "places",
+    "difficulty": "medium"
+  },
+  {
+    "word": "stove",
+    "category": "home",
+    "difficulty": "easy"
+  },
+  {
+    "word": "strawberry",
+    "category": "food",
+    "difficulty": "medium"
+  },
+  {
+    "word": "streetlight",
+    "category": "places",
+    "difficulty": "medium"
+  },
+  {
+    "word": "string bean",
+    "category": "food",
+    "difficulty": "medium"
+  },
+  {
+    "word": "suitcase",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "swan",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "sweater",
+    "category": "clothing",
+    "difficulty": "medium"
+  },
+  {
+    "word": "swing set",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "table",
+    "category": "home",
+    "difficulty": "easy"
+  },
+  {
+    "word": "teapot",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "teddy-bear",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "telephone",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "television",
+    "category": "home",
+    "difficulty": "medium"
+  },
+  {
+    "word": "tennis racquet",
+    "category": "sports",
+    "difficulty": "medium"
+  },
+  {
+    "word": "tent",
+    "category": "places",
+    "difficulty": "easy"
+  },
+  {
+    "word": "tiger",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "toaster",
+    "category": "home",
+    "difficulty": "easy"
+  },
+  {
+    "word": "toe",
+    "category": "body",
+    "difficulty": "easy"
+  },
+  {
+    "word": "toilet",
+    "category": "home",
+    "difficulty": "easy"
+  },
+  {
+    "word": "tooth",
+    "category": "body",
+    "difficulty": "easy"
+  },
+  {
+    "word": "toothbrush",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "toothpaste",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "tornado",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "word": "tractor",
+    "category": "vehicles",
+    "difficulty": "medium"
+  },
+  {
+    "word": "traffic light",
+    "category": "places",
+    "difficulty": "medium"
+  },
+  {
+    "word": "train",
+    "category": "vehicles",
+    "difficulty": "easy"
+  },
+  {
+    "word": "triangle",
+    "category": "shapes",
+    "difficulty": "medium"
+  },
+  {
+    "word": "trombone",
+    "category": "music",
+    "difficulty": "medium"
+  },
+  {
+    "word": "truck",
+    "category": "vehicles",
+    "difficulty": "easy"
+  },
+  {
+    "word": "trumpet",
+    "category": "music",
+    "difficulty": "medium"
+  },
+  {
+    "word": "t-shirt",
+    "category": "clothing",
+    "difficulty": "medium"
+  },
+  {
+    "word": "umbrella",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "word": "van",
+    "category": "vehicles",
+    "difficulty": "easy"
+  },
+  {
+    "word": "vase",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "violin",
+    "category": "music",
+    "difficulty": "easy"
+  },
+  {
+    "word": "washing machine",
+    "category": "home",
+    "difficulty": "medium"
+  },
+  {
+    "word": "watermelon",
+    "category": "food",
+    "difficulty": "medium"
+  },
+  {
+    "word": "waterslide",
+    "category": "sports",
+    "difficulty": "medium"
+  },
+  {
+    "word": "whale",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "word": "wheel",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "word": "windmill",
+    "category": "places",
+    "difficulty": "medium"
+  },
+  {
+    "word": "wristwatch",
+    "category": "clothing",
+    "difficulty": "medium"
+  },
+  {
+    "word": "yoga",
+    "category": "sports",
+    "difficulty": "easy"
+  },
+  {
+    "word": "zebra",
+    "category": "animals",
+    "difficulty": "easy"
+  }
+]

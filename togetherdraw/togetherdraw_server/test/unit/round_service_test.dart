@@ -1,12 +1,11 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:serverpod/serverpod.dart' show Uuid;
 import 'package:test/test.dart';
 import 'package:togetherdraw_server/src/generated/protocol.dart';
 import 'package:togetherdraw_server/src/rooms/room_rules.dart';
 import 'package:togetherdraw_server/src/rooms/room_service.dart';
-import 'package:togetherdraw_server/src/round/round_scorer.dart';
+import 'package:togetherdraw_server/src/round/drawing_scorer.dart';
 import 'package:togetherdraw_server/src/round/word_list.dart';
 
 import '../support/test_support.dart';
@@ -32,45 +31,29 @@ StrokeBatchInput _batch({
   isFinal: isFinal,
 );
 
-class _RecordingScorer implements RoundScorer {
+class _RecordingScorer implements DrawingScorer {
   _RecordingScorer({this.result, this.error});
 
-  final TeamScore? result;
+  final ScoreResult? result;
   final Object? error;
-  final List<
-    ({
-      String word,
-      Uint8List imagePng,
-      int width,
-      int height,
-      List<CanvasStroke> strokes,
-    })
-  >
-  calls = [];
+  final List<({String targetWord, Uint8List png})> calls = [];
 
   @override
-  Future<TeamScore> score({
-    required String word,
-    required Uint8List imagePng,
-    required int width,
-    required int height,
-    required List<CanvasStroke> strokes,
-  }) async {
-    calls.add((
-      word: word,
-      imagePng: imagePng,
-      width: width,
-      height: height,
-      strokes: strokes,
-    ));
+  Future<ScoreResult> score(Uint8List png, String targetWord) async {
+    calls.add((targetWord: targetWord, png: Uint8List.fromList(png)));
     if (error != null) throw error!;
-    return result ?? const TeamScore(score: 64, comment: 'Solid team effort');
+    return result ??
+        const ScoreResult(
+          score0to100: 64,
+          comment: 'Solid team effort',
+          confidence: 0.8,
+        );
   }
 }
 
 class _Harness {
   _Harness({
-    RoundScorer? scorer,
+    DrawingScorer? scorer,
     Duration gracePeriod = roundGracePeriod,
     Duration timerSyncInterval = const Duration(seconds: 1),
     bool enableTimers = false,
@@ -81,7 +64,7 @@ class _Harness {
       clock: clock,
       wordRandom: ScriptedRandom(wordScript),
       eventPublisher: events.call,
-      scorer: scorer,
+      drawingScorer: scorer,
       gracePeriod: gracePeriod,
       timerSyncInterval: timerSyncInterval,
       enableTimers: enableTimers,
@@ -692,7 +675,11 @@ void main() {
       'emits GameEnded at the deadline, still accepts batches during the 500 ms grace, then freezes, renders and scores once',
       () async {
         final scorer = _RecordingScorer(
-          result: const TeamScore(score: 77, comment: 'Great teamwork'),
+          result: const ScoreResult(
+            score0to100: 77,
+            comment: 'Great teamwork',
+            confidence: 0.8,
+          ),
         );
         final h = _Harness(scorer: scorer);
         final host = h.createHost();
@@ -779,10 +766,8 @@ void main() {
 
         expect(scorer.calls, hasLength(1));
         final call = scorer.calls.single;
-        expect(call.word, 'moon');
-        expect(call.imagePng, png);
-        expect(call.strokes.map((s) => s.strokeId), ['stroke-1', 'stroke-2']);
-        expect(call.strokes[1].points, hasLength(2));
+        expect(call.targetWord, 'moon');
+        expect(call.png, png);
 
         // The snapshot exposes the same result for late watchers/rejoins and
         // further clock settling never scores again.
@@ -828,11 +813,20 @@ void main() {
         // Timers are disabled in unit tests, so settle the clock by watching.
         final afterGrace = h.snapshot(host);
         expect(afterGrace.result, isNull);
+        expect(afterGrace.strokes.map((s) => s.strokeId), ['stroke-1']);
         await pumpEventQueue();
 
         expect(h.events.events.whereType<RoundScored>(), hasLength(1));
-        final scored = scorer.calls.single;
-        expect(scored.strokes.map((s) => s.strokeId), ['stroke-1']);
+        final result = h.events.events.whereType<RoundScored>().single.result;
+        final call = scorer.calls.single;
+        expect(call.targetWord, 'moon');
+        expect(
+          call.png,
+          result.imagePng.buffer.asUint8List(
+            result.imagePng.offsetInBytes,
+            result.imagePng.lengthInBytes,
+          ),
+        );
       },
     );
 
@@ -861,7 +855,8 @@ void main() {
         );
         await pumpEventQueue();
         expect(h.events.events.whereType<RoundScored>(), hasLength(1));
-        expect(scorer.calls.single.strokes.single.points, hasLength(1));
+        expect(scorer.calls.single.targetWord, 'moon');
+        expect(scorer.calls.single.png, isNotEmpty);
       },
     );
 
@@ -872,6 +867,11 @@ void main() {
         final h = _Harness(scorer: scorer);
         final host = h.createHost();
         h.start(host);
+        h.service.submitStrokeBatch(
+          code: host.room.code,
+          token: host.playerToken,
+          batch: _batch(strokeId: 's', points: [_p(0.4, 0.4)]),
+        );
         h.clock.advance(const Duration(seconds: 61));
 
         final start = h.service.beginWatch(
@@ -896,16 +896,25 @@ void main() {
     );
 
     test(
-      'clamps scores, normalizes comments to one line and falls back when the scorer throws',
+      'clamps scores, normalizes comments and falls back to a neutral score after one retry when the scorer throws',
       () async {
         Future<RoundResult> runWith(
-          RoundScorer scorer, {
+          DrawingScorer scorer, {
           void Function(RoomService service, String code, String token)? draw,
         }) async {
           final h = _Harness(scorer: scorer);
           final host = h.createHost();
           h.start(host);
-          draw?.call(h.service, host.room.code, host.playerToken);
+          final drawStroke =
+              draw ??
+              (service, code, token) {
+                service.submitStrokeBatch(
+                  code: code,
+                  token: token,
+                  batch: _batch(strokeId: 's', points: [_p(0.25, 0.25)]),
+                );
+              };
+          drawStroke(h.service, host.room.code, host.playerToken);
           h.clock.advance(const Duration(seconds: 61));
           h.snapshot(host);
           await pumpEventQueue();
@@ -914,9 +923,10 @@ void main() {
 
         final high = await runWith(
           _RecordingScorer(
-            result: const TeamScore(
-              score: 150,
+            result: const ScoreResult(
+              score0to100: 150,
               comment: '  Wow   so\nmany lines ',
+              confidence: 0.9,
             ),
           ),
         );
@@ -924,51 +934,61 @@ void main() {
         expect(high.comment, 'Wow so many lines');
 
         final low = await runWith(
-          _RecordingScorer(result: const TeamScore(score: -12, comment: '   ')),
+          _RecordingScorer(
+            result: const ScoreResult(
+              score0to100: -12,
+              comment: '   ',
+              confidence: 0.5,
+            ),
+          ),
         );
         expect(low.score, 0);
-        expect(low.comment, 'Team scored 0 out of 100 for "moon".');
+        expect(low.comment, 'Scored 0 out of 100 for "moon".');
 
-        final throwing = await runWith(
-          _RecordingScorer(error: StateError('down')),
-        );
-        expect(
-          throwing.score,
-          HeuristicRoundScorer.scoreStrokes(
-            word: 'moon',
-            strokes: const [],
-          ).score,
-        );
-        expect(throwing.comment, contains('moon'));
+        final throwingScorer = _RecordingScorer(error: StateError('down'));
+        final throwing = await runWith(throwingScorer);
+        expect(throwing.score, 50);
+        expect(throwing.comment, contains("couldn't judge this one"));
         expect(throwing.comment.contains('\n'), isFalse);
+        // Initial attempt plus exactly one retry before the neutral fallback.
+        expect(throwingScorer.calls, hasLength(2));
 
-        final withStrokes = await runWith(
-          _RecordingScorer(error: Exception('vision offline')),
-          draw: (service, code, token) {
-            service.submitStrokeBatch(
-              code: code,
-              token: token,
-              batch: _batch(strokeId: 's', points: [_p(0.2, 0.2)]),
-            );
-          },
+        final withStrokesScorer = _RecordingScorer(
+          error: Exception('vision offline'),
         );
+        final withStrokes = await runWith(withStrokesScorer);
+        expect(withStrokes.score, 50);
+        expect(withStrokes.comment, contains("couldn't judge this one"));
+        expect(withStrokesScorer.calls, hasLength(2));
         expect(
-          withStrokes.score,
-          HeuristicRoundScorer.scoreStrokes(
-            word: 'moon',
-            strokes: [
-              CanvasStroke(
-                strokeId: 'stroke-1',
-                playerId: const Uuid().v4obj(),
-                tintIndex: 0,
-                tool: StrokeTool.pen,
-                width: 0.016,
-                points: [_p(0.2, 0.2)],
-              ),
-            ],
-          ).score,
+          withStrokesScorer.calls.every((call) => call.targetWord == 'moon'),
+          isTrue,
         );
-        expect(withStrokes.score, greaterThan(5));
+      },
+    );
+
+    test(
+      'scores a blank canvas below 5 in code without calling the scorer',
+      () async {
+        final scorer = _RecordingScorer(
+          result: const ScoreResult(
+            score0to100: 100,
+            comment: 'Full marks',
+            confidence: 1.0,
+          ),
+        );
+        final h = _Harness(scorer: scorer);
+        final host = h.createHost();
+        h.start(host);
+        h.clock.advance(const Duration(seconds: 61));
+        h.snapshot(host);
+        await pumpEventQueue();
+
+        final result = h.events.events.whereType<RoundScored>().single.result;
+        expect(result.score, 0);
+        expect(result.score, lessThan(5));
+        expect(result.comment, contains('Blank'));
+        expect(scorer.calls, isEmpty);
       },
     );
 
@@ -1015,6 +1035,11 @@ void main() {
         final h = _Harness(scorer: scorer);
         final host = h.createHost();
         h.start(host);
+        h.service.submitStrokeBatch(
+          code: host.room.code,
+          token: host.playerToken,
+          batch: _batch(strokeId: 's', points: [_p(0.45, 0.45)]),
+        );
         h.clock.advance(const Duration(seconds: 61));
 
         h.snapshot(host);
@@ -1040,6 +1065,11 @@ void main() {
         final h = _Harness(scorer: scorer);
         final host = h.createHost();
         h.start(host);
+        h.service.submitStrokeBatch(
+          code: host.room.code,
+          token: host.playerToken,
+          batch: _batch(strokeId: 's', points: [_p(0.35, 0.35)]),
+        );
         h.clock.advance(const Duration(seconds: 61));
         h.snapshot(host); // starts scoring, not yet completed
         h.service.endRoom(code: host.room.code, token: host.playerToken);
@@ -1063,6 +1093,11 @@ void main() {
         );
         final host = h.createHost();
         h.start(host);
+        h.service.submitStrokeBatch(
+          code: host.room.code,
+          token: host.playerToken,
+          batch: _batch(strokeId: 's', points: [_p(0.45, 0.45)]),
+        );
 
         final deadline = DateTime.now().add(const Duration(seconds: 2));
         while (h.events.events.whereType<TimerSync>().isEmpty) {
@@ -1270,6 +1305,11 @@ void main() {
         final host = h.createHost();
         final second = h.join(host.room.code, 'Second', _guestIp);
         h.start(host);
+        h.service.submitStrokeBatch(
+          code: host.room.code,
+          token: host.playerToken,
+          batch: _batch(strokeId: 's', points: [_p(0.55, 0.55)]),
+        );
         h.clock.advance(const Duration(seconds: 61));
         h.snapshot(host); // starts finalization
         h.service.leaveRoom(code: host.room.code, token: host.playerToken);
@@ -1368,7 +1408,11 @@ void main() {
       'after scoring, a rejoining player gets word, strokes and result in the snapshot',
       () async {
         final scorer = _RecordingScorer(
-          result: const TeamScore(score: 88, comment: 'Lovely moon'),
+          result: const ScoreResult(
+            score0to100: 88,
+            comment: 'Lovely moon',
+            confidence: 0.8,
+          ),
         );
         final h = _Harness(scorer: scorer);
         final host = h.createHost();

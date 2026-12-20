@@ -1,6 +1,5 @@
 // ignore_for_file: implementation_imports
 import 'dart:async';
-import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:serverpod/serverpod.dart' show MessageScope, Serverpod;
@@ -8,21 +7,21 @@ import 'package:test/test.dart';
 import 'package:togetherdraw_server/src/generated/protocol.dart';
 import 'package:togetherdraw_server/src/rooms/room_rules.dart';
 import 'package:togetherdraw_server/src/rooms/room_service.dart';
-import 'package:togetherdraw_server/src/round/round_scorer.dart';
+import 'package:togetherdraw_server/src/round/drawing_scorer.dart';
 
 import '../support/test_support.dart';
 import 'test_tools/serverpod_test_tools.dart';
 
-final Uint8List _validPng = base64Decode(
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
-);
-
-class _OnePointScorer implements SoloDrawingScorer {
-  const _OnePointScorer();
+class _FortyOneScorer implements DrawingScorer {
+  const _FortyOneScorer();
 
   @override
-  Future<int> score({required String word, required Uint8List imagePng}) async =>
-      41;
+  Future<ScoreResult> score(Uint8List png, String targetWord) async =>
+      const ScoreResult(
+        score0to100: 41,
+        comment: 'Nice moon!',
+        confidence: 0.9,
+      );
 }
 
 void main() {
@@ -41,7 +40,7 @@ void main() {
         final service = buildService(
           clock: clock,
           wordRandom: ScriptedRandom([5]),
-          soloScorer: const _OnePointScorer(),
+          drawingScorer: const _FortyOneScorer(),
           eventPublisher: (code, event) =>
               Serverpod.instance.server.messageCentral.postMessage(
                 roomChannel(code),
@@ -89,7 +88,9 @@ void main() {
         // Reach the deadline; the upload request settles the clock and opens
         // the 5 s window before validating the PNG.
         clock.advance(const Duration(seconds: 60));
-        final png = ByteData.sublistView(Uint8List.fromList(_validPng));
+        final png = ByteData.sublistView(
+          Uint8List.fromList(sampleDrawingPng(seed: 9)),
+        );
         await endpoints.room.submitSoloDrawing(
           sessionBuilder,
           code,
