@@ -6,3 +6,13 @@ room:
   - changeMode:
   - kickPlayer:
   - endRoom:
+  - submitStrokeBatch:
+  - undoStroke:
+  - clearCanvas:
+  - submitSoloDrawing:
+  - setPickAndGuessCycles:
+  - choosePickWord:
+  - getWordChoices:
+  - getDrawerWord:
+  - submitGuess:
+  - leaveRoom:

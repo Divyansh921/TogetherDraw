@@ -1,0 +1,4 @@
+### The 5 s upload window closed and the server started scoring the uploaded
+### drawings. No more uploads are accepted; `SoloGalleryReady` follows.
+class: SoloScoringStarted
+extends: RoomEvent

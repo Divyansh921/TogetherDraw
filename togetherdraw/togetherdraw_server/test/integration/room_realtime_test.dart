@@ -187,11 +187,12 @@ void main() {
           host.room.code,
           host.playerToken,
         );
-        await hostClient.waitForCount(4);
-        await guestClient.waitForCount(2);
-        expect(hostClient.events.last.seq, 4);
-        expect(guestClient.events.last.seq, 4);
-        expect(guestClient.events.last, isA<GameStarted>());
+        await hostClient.waitForCount(5);
+        await guestClient.waitForCount(3);
+        expect(hostClient.events.last.seq, 5);
+        expect(guestClient.events.last.seq, 5);
+        expect(guestClient.events[1], isA<GameStarted>());
+        expect(guestClient.events.last, isA<PickChoiceStarted>());
       },
     );
 

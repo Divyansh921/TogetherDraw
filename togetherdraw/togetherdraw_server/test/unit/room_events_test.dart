@@ -92,7 +92,7 @@ void main() {
       service.changeMode(
         code: host.room.code,
         token: host.playerToken,
-        mode: GameMode.pickAndGuess,
+        mode: GameMode.soloCanvasAi,
       );
       service.kickPlayer(
         code: host.room.code,
@@ -105,7 +105,7 @@ void main() {
       expect(publisher.events.map((e) => e.seq), [1, 2, 3, 4, 5]);
       expect(publisher.events[0], isA<PlayerJoined>());
       expect(publisher.events[1], isA<ModeChanged>());
-      expect((publisher.events[1] as ModeChanged).mode, GameMode.pickAndGuess);
+      expect((publisher.events[1] as ModeChanged).mode, GameMode.soloCanvasAi);
       expect(publisher.events[2], isA<PlayerKicked>());
       expect((publisher.events[2] as PlayerKicked).playerId, guest.playerId);
       expect(publisher.events[3], isA<GameStarted>());

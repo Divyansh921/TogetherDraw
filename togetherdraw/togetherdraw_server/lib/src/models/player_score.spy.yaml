@@ -1,0 +1,6 @@
+### A player's cumulative pick-and-guess score.
+class: PlayerScore
+fields:
+  playerId: UuidValue
+  nickname: String
+  score: int

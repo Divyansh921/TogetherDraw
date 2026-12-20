@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:togetherdraw_client/togetherdraw_client.dart';
 
 /// Thin transport boundary around the generated Serverpod client so realtime
@@ -32,6 +34,48 @@ abstract interface class RoomRealtimeTransport {
   );
 
   Future<void> endRoom(String code, String playerToken);
+
+  /// Submits one batch of raw stroke points for the shared canvas.
+  Future<void> submitStrokeBatch(
+    String code,
+    String playerToken,
+    StrokeBatchInput batch,
+  );
+
+  /// Undoes this player's own last stroke; resolves to its server stroke id.
+  Future<String> undoStroke(String code, String playerToken);
+
+  /// Clears the shared canvas (host only on the server).
+  Future<void> clearCanvas(String code, String playerToken);
+
+  /// Uploads this player's final PNG in the 5 s Mode 2 upload window.
+  Future<void> submitSoloDrawing(
+    String code,
+    String playerToken,
+    ByteData imagePng,
+  );
+
+  /// Host-only lobby setting for the number of pick-and-guess cycles.
+  Future<Room> setPickAndGuessCycles(
+    String code,
+    String playerToken,
+    int cycles,
+  );
+
+  /// Current drawer picks one of the three privately offered words.
+  Future<void> choosePickWord(String code, String playerToken, String word);
+
+  /// Returns the three offered words only to the current drawer.
+  Future<List<String>> getWordChoices(String code, String playerToken);
+
+  /// Returns the chosen word only to the current drawer.
+  Future<String> getDrawerWord(String code, String playerToken);
+
+  /// Submits a guess; resolves to true when it matched the secret word.
+  Future<bool> submitGuess(String code, String playerToken, String guess);
+
+  /// Leaves the room; the server migrates the host if needed.
+  Future<void> leaveRoom(String code, String playerToken);
 }
 
 /// Production transport backed by the generated Serverpod client.
@@ -76,4 +120,56 @@ class ServerpodRoomTransport implements RoomRealtimeTransport {
   @override
   Future<void> endRoom(String code, String playerToken) =>
       _client.room.endRoom(code, playerToken);
+
+  @override
+  Future<void> submitStrokeBatch(
+    String code,
+    String playerToken,
+    StrokeBatchInput batch,
+  ) => _client.room.submitStrokeBatch(code, playerToken, batch);
+
+  @override
+  Future<String> undoStroke(String code, String playerToken) =>
+      _client.room.undoStroke(code, playerToken);
+
+  @override
+  Future<void> clearCanvas(String code, String playerToken) =>
+      _client.room.clearCanvas(code, playerToken);
+
+  @override
+  Future<void> submitSoloDrawing(
+    String code,
+    String playerToken,
+    ByteData imagePng,
+  ) => _client.room.submitSoloDrawing(code, playerToken, imagePng);
+
+  @override
+  Future<Room> setPickAndGuessCycles(
+    String code,
+    String playerToken,
+    int cycles,
+  ) => _client.room.setPickAndGuessCycles(code, playerToken, cycles);
+
+  @override
+  Future<void> choosePickWord(
+    String code,
+    String playerToken,
+    String word,
+  ) => _client.room.choosePickWord(code, playerToken, word);
+
+  @override
+  Future<List<String>> getWordChoices(String code, String playerToken) =>
+      _client.room.getWordChoices(code, playerToken);
+
+  @override
+  Future<String> getDrawerWord(String code, String playerToken) =>
+      _client.room.getDrawerWord(code, playerToken);
+
+  @override
+  Future<bool> submitGuess(String code, String playerToken, String guess) =>
+      _client.room.submitGuess(code, playerToken, guess);
+
+  @override
+  Future<void> leaveRoom(String code, String playerToken) =>
+      _client.room.leaveRoom(code, playerToken);
 }

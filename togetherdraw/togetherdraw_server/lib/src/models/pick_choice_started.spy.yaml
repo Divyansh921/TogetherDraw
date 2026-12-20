@@ -1,0 +1,8 @@
+### The next pick-and-guess drawer is choosing from three private words.
+class: PickChoiceStarted
+extends: RoomEvent
+fields:
+  turn: PickAndGuessTurn
+  ### Remaining time in the 15 s choice window.
+  remainingMs: int
+  serverTimeMs: int

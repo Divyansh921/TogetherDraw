@@ -1,0 +1,5 @@
+### The round was scored: carries the team score, comment and final artwork.
+class: RoundScored
+extends: RoomEvent
+fields:
+  result: RoundResult

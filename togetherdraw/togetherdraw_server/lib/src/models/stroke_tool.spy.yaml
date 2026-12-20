@@ -1,0 +1,5 @@
+### How a stroke is rendered on the shared canvas.
+enum: StrokeTool
+values:
+  - pen
+  - eraser

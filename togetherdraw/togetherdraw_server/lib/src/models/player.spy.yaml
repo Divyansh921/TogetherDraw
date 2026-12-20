@@ -4,3 +4,5 @@ fields:
   playerId: UuidValue
   nickname: String
   isHost: bool
+  ### Index into the shared player tint palette, assigned by the server.
+  tintIndex: int

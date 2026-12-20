@@ -1,0 +1,7 @@
+### Stage of one pick-and-guess turn.
+enum: PickAndGuessStage
+values:
+  - choosing
+  - drawing
+  - reveal
+  - finished

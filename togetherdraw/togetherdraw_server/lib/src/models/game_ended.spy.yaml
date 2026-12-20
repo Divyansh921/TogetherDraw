@@ -3,3 +3,5 @@ class: GameEnded
 extends: RoomEvent
 fields:
   serverTimeMs: int
+  ### Mode 2: end of the 5 s PNG upload window; null in other modes.
+  uploadWindowEndsAtMs: int?

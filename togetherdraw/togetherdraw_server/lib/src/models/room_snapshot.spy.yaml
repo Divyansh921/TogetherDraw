@@ -1,7 +1,26 @@
-### First event on every `watchRoom` subscription: the full authoritative room.
+### First event on every `watchRoom` subscription: the full authoritative room
+### plus the current round state (word, strokes so far, result once scored).
 class: RoomSnapshot
 extends: RoomEvent
 fields:
   room: Room
   ### Server epoch milliseconds when this snapshot was produced.
   serverTimeMs: int
+  ### Word for the viewing player. Shared-canvas and solo-canvas rounds show
+  ### it to everyone. Pick-and-guess reveals it only to the drawer while
+  ### drawing (null for guessers) and to everyone once the round ends.
+  word: String?
+  ### Every stroke accepted so far in the current or finished round, in server order.
+  strokes: List<CanvasStroke>
+  ### Team result once the round has been scored; null before scoring.
+  result: RoundResult?
+  ### Mode 2 gallery entries once scoring finished, lowest score first.
+  gallery: List<SoloGalleryEntry>
+  ### Mode 3 word choices, present only for the current drawer's own snapshot
+  ### during the choice window. Empty for everyone else.
+  wordChoices: List<String>
+  ### Mode 3 cumulative scores; empty outside pick-and-guess.
+  scores: List<PlayerScore>
+  ### Mode 3 players who already guessed the current round correctly; only
+  ### present for the viewing player's current turn.
+  correctPlayerIds: List<UuidValue>

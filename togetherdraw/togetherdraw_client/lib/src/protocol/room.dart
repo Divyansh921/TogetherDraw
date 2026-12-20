@@ -13,6 +13,7 @@
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'package:togetherdraw_client/src/protocol/protocol.dart' as _ig07gvvq;
 import 'game_mode.dart' as _idsugxt8;
+import 'pick_and_guess_turn.dart' as _iju03hql;
 import 'player.dart' as _imuqra0a;
 import 'room_phase.dart' as _ih14k0ra;
 
@@ -27,6 +28,9 @@ abstract class Room
     required this.durationSeconds,
     required this.players,
     this.endsAtServerTimeMs,
+    this.uploadWindowEndsAtServerTimeMs,
+    this.pickAndGuessCycles,
+    this.pickAndGuess,
   });
 
   factory Room({
@@ -37,6 +41,9 @@ abstract class Room
     required int durationSeconds,
     required List<_imuqra0a.Player> players,
     int? endsAtServerTimeMs,
+    int? uploadWindowEndsAtServerTimeMs,
+    int? pickAndGuessCycles,
+    _iju03hql.PickAndGuessTurn? pickAndGuess,
   }) = _RoomImpl;
 
   factory Room.fromJson(Map<String, dynamic> jsonSerialization) {
@@ -54,6 +61,14 @@ abstract class Room
         jsonSerialization['players'],
       ),
       endsAtServerTimeMs: jsonSerialization['endsAtServerTimeMs'] as int?,
+      uploadWindowEndsAtServerTimeMs:
+          jsonSerialization['uploadWindowEndsAtServerTimeMs'] as int?,
+      pickAndGuessCycles: jsonSerialization['pickAndGuessCycles'] as int?,
+      pickAndGuess: jsonSerialization['pickAndGuess'] == null
+          ? null
+          : _ig07gvvq.Protocol().deserialize<_iju03hql.PickAndGuessTurn>(
+              jsonSerialization['pickAndGuess'],
+            ),
     );
   }
 
@@ -72,6 +87,18 @@ abstract class Room
   /// Server epoch milliseconds when the current round ends. Null outside an active round.
   int? endsAtServerTimeMs;
 
+  /// End of the Mode 2 upload window, in server epoch milliseconds. Set only
+  /// after the deadline while PNG uploads are still accepted.
+  int? uploadWindowEndsAtServerTimeMs;
+
+  /// Number of pick-and-guess cycles chosen by the host (1 to 3); set only in
+  /// pick-and-guess rooms.
+  int? pickAndGuessCycles;
+
+  /// Current pick-and-guess turn; null outside an active or finished
+  /// pick-and-guess game.
+  _iju03hql.PickAndGuessTurn? pickAndGuess;
+
   /// Returns a shallow copy of this [Room]
   /// with some or all fields replaced by the given arguments.
   @_isc.useResult
@@ -83,6 +110,10 @@ abstract class Room
     int? durationSeconds,
     List<_imuqra0a.Player>? players,
     int? endsAtServerTimeMs,
+    int? uploadWindowEndsAtServerTimeMs,
+    int? pickAndGuessCycles,
+    _iju03hql.PickAndGuessTurn? pickAndGuess =
+        const _UndefinedRoom$pickAndGuess(),
   });
   @override
   Map<String, dynamic> toJson() {
@@ -95,6 +126,10 @@ abstract class Room
       'durationSeconds': durationSeconds,
       'players': players.toJson(valueToJson: (v) => v.toJson()),
       if (endsAtServerTimeMs != null) 'endsAtServerTimeMs': endsAtServerTimeMs,
+      if (uploadWindowEndsAtServerTimeMs != null)
+        'uploadWindowEndsAtServerTimeMs': uploadWindowEndsAtServerTimeMs,
+      if (pickAndGuessCycles != null) 'pickAndGuessCycles': pickAndGuessCycles,
+      if (pickAndGuess != null) 'pickAndGuess': pickAndGuess?.toJson(),
     };
   }
 
@@ -109,6 +144,11 @@ abstract class Room
       'durationSeconds': durationSeconds,
       'players': players.toJson(valueToJson: (v) => v.toJsonForProtocol()),
       if (endsAtServerTimeMs != null) 'endsAtServerTimeMs': endsAtServerTimeMs,
+      if (uploadWindowEndsAtServerTimeMs != null)
+        'uploadWindowEndsAtServerTimeMs': uploadWindowEndsAtServerTimeMs,
+      if (pickAndGuessCycles != null) 'pickAndGuessCycles': pickAndGuessCycles,
+      if (pickAndGuess != null)
+        'pickAndGuess': pickAndGuess?.toJsonForProtocol(),
     };
   }
 
@@ -120,6 +160,11 @@ abstract class Room
 
 class _Undefined {}
 
+class _UndefinedRoom$pickAndGuess extends _isc.UndefinedSentinel
+    implements _iju03hql.PickAndGuessTurn {
+  const _UndefinedRoom$pickAndGuess();
+}
+
 class _RoomImpl extends Room {
   _RoomImpl({
     required String code,
@@ -129,6 +174,9 @@ class _RoomImpl extends Room {
     required int durationSeconds,
     required List<_imuqra0a.Player> players,
     int? endsAtServerTimeMs,
+    int? uploadWindowEndsAtServerTimeMs,
+    int? pickAndGuessCycles,
+    _iju03hql.PickAndGuessTurn? pickAndGuess,
   }) : super._(
          code: code,
          hostPlayerId: hostPlayerId,
@@ -137,6 +185,9 @@ class _RoomImpl extends Room {
          durationSeconds: durationSeconds,
          players: players,
          endsAtServerTimeMs: endsAtServerTimeMs,
+         uploadWindowEndsAtServerTimeMs: uploadWindowEndsAtServerTimeMs,
+         pickAndGuessCycles: pickAndGuessCycles,
+         pickAndGuess: pickAndGuess,
        );
 
   /// Returns a shallow copy of this [Room]
@@ -151,6 +202,10 @@ class _RoomImpl extends Room {
     int? durationSeconds,
     List<_imuqra0a.Player>? players,
     Object? endsAtServerTimeMs = _Undefined,
+    Object? uploadWindowEndsAtServerTimeMs = _Undefined,
+    Object? pickAndGuessCycles = _Undefined,
+    _iju03hql.PickAndGuessTurn? pickAndGuess =
+        const _UndefinedRoom$pickAndGuess(),
   }) {
     return Room(
       code: code ?? this.code,
@@ -162,6 +217,15 @@ class _RoomImpl extends Room {
       endsAtServerTimeMs: endsAtServerTimeMs is int?
           ? endsAtServerTimeMs
           : this.endsAtServerTimeMs,
+      uploadWindowEndsAtServerTimeMs: uploadWindowEndsAtServerTimeMs is int?
+          ? uploadWindowEndsAtServerTimeMs
+          : this.uploadWindowEndsAtServerTimeMs,
+      pickAndGuessCycles: pickAndGuessCycles is int?
+          ? pickAndGuessCycles
+          : this.pickAndGuessCycles,
+      pickAndGuess: pickAndGuess is _isc.UndefinedSentinel
+          ? this.pickAndGuess?.copyWith()
+          : pickAndGuess,
     );
   }
 }

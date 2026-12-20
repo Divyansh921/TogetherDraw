@@ -1,0 +1,11 @@
+### The drawer's word was chosen (manually or auto-picked at the 15 s deadline)
+### and drawing started. The word itself is never in this broadcast; only the
+### drawer can fetch it from the server.
+class: PickWordChosen
+extends: RoomEvent
+fields:
+  turn: PickAndGuessTurn
+  ### True when the server auto-picked at the choice deadline.
+  autoPicked: bool
+  remainingMs: int
+  serverTimeMs: int

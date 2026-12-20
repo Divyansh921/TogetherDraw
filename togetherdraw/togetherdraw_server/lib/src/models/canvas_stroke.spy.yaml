@@ -1,0 +1,14 @@
+### One server-ordered stroke on the shared canvas.
+class: CanvasStroke
+fields:
+  ### Server-assigned id, unique within the round.
+  strokeId: String
+  ### Player who drew the stroke, derived from the player token on the server.
+  playerId: UuidValue
+  ### Index into the shared player tint palette, assigned by the server.
+  tintIndex: int
+  tool: StrokeTool
+  ### Brush width as a fraction of the canvas side.
+  width: double
+  ### Raw points in drawing order, normalized to 0..1.
+  points: List<StrokePoint>

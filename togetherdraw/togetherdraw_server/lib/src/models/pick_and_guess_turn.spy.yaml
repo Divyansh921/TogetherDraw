@@ -1,0 +1,18 @@
+### Server-owned state of the current pick-and-guess turn. Contains no secret
+### word and no word choices: those are delivered privately to the drawer.
+class: PickAndGuessTurn
+fields:
+  ### Player who draws this turn (or drew the just-finished round).
+  drawerPlayerId: UuidValue
+  ### Turn order shuffled once when the game started.
+  turnOrder: List<UuidValue>
+  ### Zero-based cycle number, from 0 to totalCycles - 1.
+  cycleIndex: int
+  ### Number of cycles the host chose, 1 to 3.
+  totalCycles: int
+  ### One-based number of this turn across the whole game.
+  turnNumber: int
+  stage: PickAndGuessStage
+  ### Server epoch milliseconds when the current stage ends; null when the
+  ### game is finished.
+  stageEndsAtServerTimeMs: int?

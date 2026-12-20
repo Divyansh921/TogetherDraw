@@ -9,3 +9,12 @@ fields:
   players: List<Player>
   ### Server epoch milliseconds when the current round ends. Null outside an active round.
   endsAtServerTimeMs: int?
+  ### End of the Mode 2 upload window, in server epoch milliseconds. Set only
+  ### after the deadline while PNG uploads are still accepted.
+  uploadWindowEndsAtServerTimeMs: int?
+  ### Number of pick-and-guess cycles chosen by the host (1 to 3); set only in
+  ### pick-and-guess rooms.
+  pickAndGuessCycles: int?
+  ### Current pick-and-guess turn; null outside an active or finished
+  ### pick-and-guess game.
+  pickAndGuess: PickAndGuessTurn?

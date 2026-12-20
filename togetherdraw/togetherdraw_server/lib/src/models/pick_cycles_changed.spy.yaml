@@ -1,0 +1,6 @@
+### The host changed the number of pick-and-guess cycles in the lobby.
+class: PickCyclesChanged
+extends: RoomEvent
+fields:
+  ### Number of cycles, 1 to 3.
+  cycles: int

@@ -10,8 +10,11 @@
 // ignore_for_file: invalid_use_of_internal_member
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'dart:typed_data' as _idt;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'package:togetherdraw_server/src/generated/game_mode.dart' as _itd87v9u;
+import 'package:togetherdraw_server/src/generated/stroke_batch_input.dart'
+    as _iowqrt8a;
 import '../rooms/room_endpoint.dart' as _idkvzxf4;
 
 class Endpoints extends _is.EndpointDispatch {
@@ -205,6 +208,286 @@ class Endpoints extends _is.EndpointDispatch {
                 params['code'],
                 params['playerToken'],
               ),
+        ),
+        'submitStrokeBatch': _is.MethodConnector(
+          name: 'submitStrokeBatch',
+          params: {
+            'code': _is.ParameterDescription(
+              name: 'code',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'playerToken': _is.ParameterDescription(
+              name: 'playerToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'batch': _is.ParameterDescription(
+              name: 'batch',
+              type: _is.getType<_iowqrt8a.StrokeBatchInput>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['room'] as _idkvzxf4.RoomEndpoint)
+                  .submitStrokeBatch(
+                    session,
+                    params['code'],
+                    params['playerToken'],
+                    params['batch'],
+                  ),
+        ),
+        'undoStroke': _is.MethodConnector(
+          name: 'undoStroke',
+          params: {
+            'code': _is.ParameterDescription(
+              name: 'code',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'playerToken': _is.ParameterDescription(
+              name: 'playerToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['room'] as _idkvzxf4.RoomEndpoint).undoStroke(
+                    session,
+                    params['code'],
+                    params['playerToken'],
+                  ),
+        ),
+        'clearCanvas': _is.MethodConnector(
+          name: 'clearCanvas',
+          params: {
+            'code': _is.ParameterDescription(
+              name: 'code',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'playerToken': _is.ParameterDescription(
+              name: 'playerToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['room'] as _idkvzxf4.RoomEndpoint).clearCanvas(
+                    session,
+                    params['code'],
+                    params['playerToken'],
+                  ),
+        ),
+        'submitSoloDrawing': _is.MethodConnector(
+          name: 'submitSoloDrawing',
+          params: {
+            'code': _is.ParameterDescription(
+              name: 'code',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'playerToken': _is.ParameterDescription(
+              name: 'playerToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'imagePng': _is.ParameterDescription(
+              name: 'imagePng',
+              type: _is.getType<_idt.ByteData>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['room'] as _idkvzxf4.RoomEndpoint)
+                  .submitSoloDrawing(
+                    session,
+                    params['code'],
+                    params['playerToken'],
+                    params['imagePng'],
+                  ),
+        ),
+        'setPickAndGuessCycles': _is.MethodConnector(
+          name: 'setPickAndGuessCycles',
+          params: {
+            'code': _is.ParameterDescription(
+              name: 'code',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'playerToken': _is.ParameterDescription(
+              name: 'playerToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'cycles': _is.ParameterDescription(
+              name: 'cycles',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['room'] as _idkvzxf4.RoomEndpoint)
+                  .setPickAndGuessCycles(
+                    session,
+                    params['code'],
+                    params['playerToken'],
+                    params['cycles'],
+                  ),
+        ),
+        'choosePickWord': _is.MethodConnector(
+          name: 'choosePickWord',
+          params: {
+            'code': _is.ParameterDescription(
+              name: 'code',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'playerToken': _is.ParameterDescription(
+              name: 'playerToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'word': _is.ParameterDescription(
+              name: 'word',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['room'] as _idkvzxf4.RoomEndpoint).choosePickWord(
+                    session,
+                    params['code'],
+                    params['playerToken'],
+                    params['word'],
+                  ),
+        ),
+        'getWordChoices': _is.MethodConnector(
+          name: 'getWordChoices',
+          params: {
+            'code': _is.ParameterDescription(
+              name: 'code',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'playerToken': _is.ParameterDescription(
+              name: 'playerToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['room'] as _idkvzxf4.RoomEndpoint).getWordChoices(
+                    session,
+                    params['code'],
+                    params['playerToken'],
+                  ),
+        ),
+        'getDrawerWord': _is.MethodConnector(
+          name: 'getDrawerWord',
+          params: {
+            'code': _is.ParameterDescription(
+              name: 'code',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'playerToken': _is.ParameterDescription(
+              name: 'playerToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['room'] as _idkvzxf4.RoomEndpoint).getDrawerWord(
+                    session,
+                    params['code'],
+                    params['playerToken'],
+                  ),
+        ),
+        'submitGuess': _is.MethodConnector(
+          name: 'submitGuess',
+          params: {
+            'code': _is.ParameterDescription(
+              name: 'code',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'playerToken': _is.ParameterDescription(
+              name: 'playerToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'guess': _is.ParameterDescription(
+              name: 'guess',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['room'] as _idkvzxf4.RoomEndpoint).submitGuess(
+                    session,
+                    params['code'],
+                    params['playerToken'],
+                    params['guess'],
+                  ),
+        ),
+        'leaveRoom': _is.MethodConnector(
+          name: 'leaveRoom',
+          params: {
+            'code': _is.ParameterDescription(
+              name: 'code',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'playerToken': _is.ParameterDescription(
+              name: 'playerToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['room'] as _idkvzxf4.RoomEndpoint).leaveRoom(
+                    session,
+                    params['code'],
+                    params['playerToken'],
+                  ),
         ),
         'watchRoom': _is.MethodStreamConnector(
           name: 'watchRoom',

@@ -39,4 +39,12 @@ If the user asks you to test the app:
 
 The app is launched from `togetherdraw_flutter/lib/driver.dart`, which starts the Flutter driver extension with text entry emulation turned off so the app stays usable by hand. To let the driver type, set `enableTextEntryEmulation: true` there and `hot_restart` the app.
 
-IMPORTANT: After building the first version of the app, update this AGENTS.md file with information about the app we're building. KEEP the info about the MCP server and the checklist. Remove this paragraph.
+## About TogetherDraw
+
+TogetherDraw is a no-signup, same-room party drawing game. Players join a room code with a nickname and a server-issued token; the server is the single source of truth for rooms, turns, timers, words, guesses and scores.
+
+- **Server (`togetherdraw_server`, Serverpod 4.2.0)**: protocol models are `.spy.yaml` files in `lib/src/models/`; code generation rewrites `lib/src/generated/`, `togetherdraw_client/` and `test/integration/test_tools/`. Realtime delivery uses Serverpod streaming methods (`watchRoom`) with sequence-numbered `RoomEvent`s and viewer-aware `RoomSnapshot`s. Game logic lives in `lib/src/rooms/room_service.dart`, `room_endpoint.dart` and `room_rules.dart`; round helpers (scoring, guess normalisation, profanity masking, word list, PNG validation) live in `lib/src/round/`.
+- **Game modes**: `sharedCanvas` is a live shared canvas; `soloCanvasAi` gives each phone a private canvas, a 5 s PNG upload window at the deadline, server scoring and a lowest-to-highest gallery; `pickAndGuess` is turn-based draw-and-guess with three private word offers per drawer, server-side guess normalisation, rate limiting and reveal.
+- **Flutter app (`togetherdraw_flutter`)**: `lib/realtime/room_realtime_client.dart` replays server events onto observable state; `lib/realtime/room_realtime_transport.dart` wraps the generated client. Screens are `lib/game/mode1_game_screen.dart`, `mode2_game_screen.dart` and `mode3_game_screen.dart`, with shared widgets in `lib/game/shared_canvas.dart` and `lib/drawing/drawing_canvas.dart`.
+- **Tests**: `dart test` in `togetherdraw_server` (unit + Serverpod integration tests, no external services needed); `flutter test` in `togetherdraw_flutter` (drawing, realtime client, game client and widget tests). Run `dart analyze` / `flutter analyze`, and `dart format` after edits. Use `flutter test test/game/mode3_client_test.dart` or `test/game/mode3_ui_test.dart` for quick Mode 3 feedback.
+- **Hard rules**: never hand-edit generated files; do not add packages without asking; do not add unspecified features (no chat, accounts, email, friends, ads or global leaderboards); keep secrets (pick-and-guess words and guess text) out of broadcast events.

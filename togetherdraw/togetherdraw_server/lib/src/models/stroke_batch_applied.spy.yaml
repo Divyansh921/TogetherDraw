@@ -1,0 +1,13 @@
+### A stroke batch accepted by the server, ordered by `seq`, and broadcast.
+class: StrokeBatchApplied
+extends: RoomEvent
+fields:
+  strokeId: String
+  playerId: UuidValue
+  tintIndex: int
+  tool: StrokeTool
+  width: double
+  ### Only the new raw points carried by this batch.
+  points: List<StrokePoint>
+  isFirst: bool
+  isFinal: bool

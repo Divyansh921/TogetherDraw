@@ -1,0 +1,5 @@
+### The host migrated to the oldest remaining player after the previous host left.
+class: HostChanged
+extends: RoomEvent
+fields:
+  hostPlayerId: UuidValue

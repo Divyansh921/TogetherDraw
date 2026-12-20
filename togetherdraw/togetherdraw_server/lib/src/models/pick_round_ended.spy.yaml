@@ -1,0 +1,12 @@
+### A pick-and-guess round ended because the timer expired, everyone guessed
+### correctly, or the drawer left. The word is revealed to everyone here.
+class: PickRoundEnded
+extends: RoomEvent
+fields:
+  turn: PickAndGuessTurn
+  word: String
+  reason: PickRoundEndReason
+  scores: List<PlayerScore>
+  ### Remaining time in the reveal stage before the next turn starts.
+  remainingMs: int
+  serverTimeMs: int

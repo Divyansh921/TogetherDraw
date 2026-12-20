@@ -1,0 +1,6 @@
+### Why a pick-and-guess round ended.
+enum: PickRoundEndReason
+values:
+  - timer
+  - everyoneGuessed
+  - drawerLeft

@@ -1,0 +1,7 @@
+### Every turn of every cycle is over. Carries the final cumulative scores.
+class: PickGameEnded
+extends: RoomEvent
+fields:
+  turn: PickAndGuessTurn
+  scores: List<PlayerScore>
+  serverTimeMs: int

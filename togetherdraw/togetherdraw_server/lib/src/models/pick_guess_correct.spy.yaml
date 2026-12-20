@@ -1,0 +1,8 @@
+### A guesser was correct. Carries only who guessed it: the guess text and the
+### secret word are never part of this event, so other players see only
+### "<nickname> guessed it" and the guesser sees their own "Correct" state.
+class: PickGuessCorrect
+extends: RoomEvent
+fields:
+  playerId: UuidValue
+  nickname: String

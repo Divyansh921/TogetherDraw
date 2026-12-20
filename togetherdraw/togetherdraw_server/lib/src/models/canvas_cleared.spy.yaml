@@ -1,0 +1,5 @@
+### The host cleared the shared canvas.
+class: CanvasCleared
+extends: RoomEvent
+fields:
+  playerId: UuidValue

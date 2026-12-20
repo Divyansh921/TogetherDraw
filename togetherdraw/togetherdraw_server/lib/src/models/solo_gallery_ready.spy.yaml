@@ -1,0 +1,6 @@
+### All solo drawings were scored (or marked no submission), sorted lowest
+### score first for the staggered gallery reveal.
+class: SoloGalleryReady
+extends: RoomEvent
+fields:
+  entries: List<SoloGalleryEntry>

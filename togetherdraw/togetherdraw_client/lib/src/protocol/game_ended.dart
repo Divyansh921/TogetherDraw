@@ -17,21 +17,27 @@ abstract class GameEnded extends _il2as5qe.RoomEvent
   GameEnded._({
     required super.seq,
     required this.serverTimeMs,
+    this.uploadWindowEndsAtMs,
   });
 
   factory GameEnded({
     required int seq,
     required int serverTimeMs,
+    int? uploadWindowEndsAtMs,
   }) = _GameEndedImpl;
 
   factory GameEnded.fromJson(Map<String, dynamic> jsonSerialization) {
     return GameEnded(
       seq: jsonSerialization['seq'] as int,
       serverTimeMs: jsonSerialization['serverTimeMs'] as int,
+      uploadWindowEndsAtMs: jsonSerialization['uploadWindowEndsAtMs'] as int?,
     );
   }
 
   int serverTimeMs;
+
+  /// Mode 2: end of the 5 s PNG upload window; null in other modes.
+  int? uploadWindowEndsAtMs;
 
   /// Returns a shallow copy of this [GameEnded]
   /// with some or all fields replaced by the given arguments.
@@ -40,6 +46,7 @@ abstract class GameEnded extends _il2as5qe.RoomEvent
   GameEnded copyWith({
     int? seq,
     int? serverTimeMs,
+    int? uploadWindowEndsAtMs,
   });
   @override
   Map<String, dynamic> toJson() {
@@ -47,6 +54,8 @@ abstract class GameEnded extends _il2as5qe.RoomEvent
       '__className__': 'GameEnded',
       'seq': seq,
       'serverTimeMs': serverTimeMs,
+      if (uploadWindowEndsAtMs != null)
+        'uploadWindowEndsAtMs': uploadWindowEndsAtMs,
     };
   }
 
@@ -56,6 +65,8 @@ abstract class GameEnded extends _il2as5qe.RoomEvent
       '__className__': 'GameEnded',
       'seq': seq,
       'serverTimeMs': serverTimeMs,
+      if (uploadWindowEndsAtMs != null)
+        'uploadWindowEndsAtMs': uploadWindowEndsAtMs,
     };
   }
 
@@ -69,9 +80,11 @@ class _GameEndedImpl extends GameEnded {
   _GameEndedImpl({
     required int seq,
     required int serverTimeMs,
+    int? uploadWindowEndsAtMs,
   }) : super._(
          seq: seq,
          serverTimeMs: serverTimeMs,
+         uploadWindowEndsAtMs: uploadWindowEndsAtMs,
        );
 
   /// Returns a shallow copy of this [GameEnded]
@@ -81,10 +94,14 @@ class _GameEndedImpl extends GameEnded {
   GameEnded copyWith({
     int? seq,
     int? serverTimeMs,
+    Object? uploadWindowEndsAtMs = _Undefined,
   }) {
     return GameEnded(
       seq: seq ?? this.seq,
       serverTimeMs: serverTimeMs ?? this.serverTimeMs,
+      uploadWindowEndsAtMs: uploadWindowEndsAtMs is int?
+          ? uploadWindowEndsAtMs
+          : this.uploadWindowEndsAtMs,
     );
   }
 }

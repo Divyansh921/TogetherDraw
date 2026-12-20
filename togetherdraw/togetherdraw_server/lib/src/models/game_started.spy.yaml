@@ -1,7 +1,11 @@
-### The host started the round. The server owns the deadline and remaining time.
+### The host started the round. The server owns the word, the deadline and remaining time.
 class: GameStarted
 extends: RoomEvent
 fields:
+  ### Word picked by the server for this round; visible to everyone in the
+  ### shared-canvas and solo-canvas modes. Null in pick-and-guess, where the
+  ### drawer receives a private word choice instead.
+  word: String?
   endsAtServerTimeMs: int
   remainingMs: int
   serverTimeMs: int

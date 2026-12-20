@@ -19,12 +19,14 @@ abstract class Player
     required this.playerId,
     required this.nickname,
     required this.isHost,
+    required this.tintIndex,
   });
 
   factory Player({
     required _is.UuidValue playerId,
     required String nickname,
     required bool isHost,
+    required int tintIndex,
   }) = _PlayerImpl;
 
   factory Player.fromJson(Map<String, dynamic> jsonSerialization) {
@@ -34,6 +36,7 @@ abstract class Player
       ),
       nickname: jsonSerialization['nickname'] as String,
       isHost: _is.BoolJsonExtension.fromJson(jsonSerialization['isHost']),
+      tintIndex: jsonSerialization['tintIndex'] as int,
     );
   }
 
@@ -43,6 +46,9 @@ abstract class Player
 
   bool isHost;
 
+  /// Index into the shared player tint palette, assigned by the server.
+  int tintIndex;
+
   /// Returns a shallow copy of this [Player]
   /// with some or all fields replaced by the given arguments.
   @_is.useResult
@@ -50,6 +56,7 @@ abstract class Player
     _is.UuidValue? playerId,
     String? nickname,
     bool? isHost,
+    int? tintIndex,
   });
   @override
   Map<String, dynamic> toJson() {
@@ -58,6 +65,7 @@ abstract class Player
       'playerId': playerId.toJson(),
       'nickname': nickname,
       'isHost': isHost,
+      'tintIndex': tintIndex,
     };
   }
 
@@ -68,6 +76,7 @@ abstract class Player
       'playerId': playerId.toJson(),
       'nickname': nickname,
       'isHost': isHost,
+      'tintIndex': tintIndex,
     };
   }
 
@@ -82,10 +91,12 @@ class _PlayerImpl extends Player {
     required _is.UuidValue playerId,
     required String nickname,
     required bool isHost,
+    required int tintIndex,
   }) : super._(
          playerId: playerId,
          nickname: nickname,
          isHost: isHost,
+         tintIndex: tintIndex,
        );
 
   /// Returns a shallow copy of this [Player]
@@ -96,11 +107,13 @@ class _PlayerImpl extends Player {
     _is.UuidValue? playerId,
     String? nickname,
     bool? isHost,
+    int? tintIndex,
   }) {
     return Player(
       playerId: playerId ?? this.playerId,
       nickname: nickname ?? this.nickname,
       isHost: isHost ?? this.isHost,
+      tintIndex: tintIndex ?? this.tintIndex,
     );
   }
 }

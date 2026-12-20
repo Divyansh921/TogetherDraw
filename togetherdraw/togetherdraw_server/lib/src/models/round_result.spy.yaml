@@ -1,0 +1,11 @@
+### Team result of a finished round.
+class: RoundResult
+fields:
+  ### Team score from 0 to 100.
+  score: int
+  ### One-line comment about the drawing.
+  comment: String
+  ### Final artwork rendered by the server (PNG, at most 512x512).
+  imagePng: ByteData
+  imageWidth: int
+  imageHeight: int

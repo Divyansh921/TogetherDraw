@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:togetherdraw/realtime/room_realtime_client.dart';
@@ -18,8 +19,8 @@ Room _lobbyRoom({int durationSeconds = 60}) => Room(
   mode: GameMode.sharedCanvas,
   durationSeconds: durationSeconds,
   players: [
-    Player(playerId: _hostId, nickname: 'Host', isHost: true),
-    Player(playerId: _guestId, nickname: 'Guest', isHost: false),
+    Player(playerId: _hostId, nickname: 'Host', isHost: true, tintIndex: 0),
+    Player(playerId: _guestId, nickname: 'Guest', isHost: false, tintIndex: 1),
   ],
   endsAtServerTimeMs: null,
 );
@@ -523,6 +524,11 @@ class _FakeRoomServer {
             seq: seq,
             room: room.copyWith(),
             serverTimeMs: serverNowMs,
+            strokes: const [],
+            gallery: const [],
+            wordChoices: const [],
+            scores: const [],
+            correctPlayerIds: const [],
           ),
         );
       },
@@ -537,8 +543,16 @@ class _FakeRoomServer {
 
   int _nextSeq() => ++seq;
 
-  RoomSnapshot snapshot() =>
-      RoomSnapshot(seq: seq, room: room.copyWith(), serverTimeMs: serverNowMs);
+  RoomSnapshot snapshot() => RoomSnapshot(
+    seq: seq,
+    room: room.copyWith(),
+    serverTimeMs: serverNowMs,
+    strokes: const [],
+    gallery: const [],
+    wordChoices: const [],
+    scores: const [],
+    correctPlayerIds: const [],
+  );
 
   void _broadcast(RoomEvent event) {
     for (final watcher in List<_FakeWatcher>.of(_active)) {
@@ -555,6 +569,7 @@ class _FakeRoomServer {
     _broadcast(
       GameStarted(
         seq: _nextSeq(),
+        word: 'apple',
         endsAtServerTimeMs: endsAt,
         remainingMs: durationMs,
         serverTimeMs: serverNowMs,
@@ -682,6 +697,58 @@ class _FakeTransport implements RoomRealtimeTransport {
       server.endRoom(playerToken);
 
   @override
+  Future<void> submitStrokeBatch(
+    String code,
+    String playerToken,
+    StrokeBatchInput batch,
+  ) => throw UnimplementedError();
+
+  @override
+  Future<String> undoStroke(String code, String playerToken) =>
+      throw UnimplementedError();
+
+  @override
+  Future<void> clearCanvas(String code, String playerToken) =>
+      throw UnimplementedError();
+
+  @override
+  Future<void> leaveRoom(String code, String playerToken) =>
+      throw UnimplementedError();
+
+  @override
+  Future<void> submitSoloDrawing(
+    String code,
+    String playerToken,
+    ByteData imagePng,
+  ) => throw UnimplementedError();
+
+  @override
+  Future<Room> setPickAndGuessCycles(
+    String code,
+    String playerToken,
+    int cycles,
+  ) => throw UnimplementedError();
+
+  @override
+  Future<void> choosePickWord(
+    String code,
+    String playerToken,
+    String word,
+  ) => throw UnimplementedError();
+
+  @override
+  Future<List<String>> getWordChoices(String code, String playerToken) =>
+      throw UnimplementedError();
+
+  @override
+  Future<String> getDrawerWord(String code, String playerToken) =>
+      throw UnimplementedError();
+
+  @override
+  Future<bool> submitGuess(String code, String playerToken, String guess) =>
+      throw UnimplementedError();
+
+  @override
   Future<RoomSession> createRoom(
     String nickname,
     GameMode mode,
@@ -739,6 +806,58 @@ class _StubTransport implements RoomRealtimeTransport {
 
   @override
   Future<void> endRoom(String code, String playerToken) =>
+      throw UnimplementedError();
+
+  @override
+  Future<void> submitStrokeBatch(
+    String code,
+    String playerToken,
+    StrokeBatchInput batch,
+  ) => throw UnimplementedError();
+
+  @override
+  Future<String> undoStroke(String code, String playerToken) =>
+      throw UnimplementedError();
+
+  @override
+  Future<void> clearCanvas(String code, String playerToken) =>
+      throw UnimplementedError();
+
+  @override
+  Future<void> leaveRoom(String code, String playerToken) =>
+      throw UnimplementedError();
+
+  @override
+  Future<void> submitSoloDrawing(
+    String code,
+    String playerToken,
+    ByteData imagePng,
+  ) => throw UnimplementedError();
+
+  @override
+  Future<Room> setPickAndGuessCycles(
+    String code,
+    String playerToken,
+    int cycles,
+  ) => throw UnimplementedError();
+
+  @override
+  Future<void> choosePickWord(
+    String code,
+    String playerToken,
+    String word,
+  ) => throw UnimplementedError();
+
+  @override
+  Future<List<String>> getWordChoices(String code, String playerToken) =>
+      throw UnimplementedError();
+
+  @override
+  Future<String> getDrawerWord(String code, String playerToken) =>
+      throw UnimplementedError();
+
+  @override
+  Future<bool> submitGuess(String code, String playerToken, String guess) =>
       throw UnimplementedError();
 }
 

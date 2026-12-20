@@ -1,0 +1,5 @@
+### A player left the room. If they were the host, HostChanged follows.
+class: PlayerLeft
+extends: RoomEvent
+fields:
+  playerId: UuidValue

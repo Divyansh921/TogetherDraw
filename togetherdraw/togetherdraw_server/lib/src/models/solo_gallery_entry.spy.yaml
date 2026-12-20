@@ -1,0 +1,11 @@
+### One player's drawing in the Mode 2 solo-canvas gallery.
+class: SoloGalleryEntry
+fields:
+  playerId: UuidValue
+  nickname: String
+  ### Server-assigned score 0..100. Missing uploads score 0.
+  score: int
+  ### Uploaded PNG; null when the player did not submit in time.
+  imagePng: ByteData?
+  ### True when the player did not upload within the 5 s window.
+  noSubmission: bool

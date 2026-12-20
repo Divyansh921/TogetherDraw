@@ -11,11 +11,12 @@
 
 part of 'room_event.dart';
 
-/// The host started the round. The server owns the deadline and remaining time.
+/// The host started the round. The server owns the word, the deadline and remaining time.
 abstract class GameStarted extends _il2as5qe.RoomEvent
     implements _isc.SerializableModel, _isc.ProtocolSerialization {
   GameStarted._({
     required super.seq,
+    this.word,
     required this.endsAtServerTimeMs,
     required this.remainingMs,
     required this.serverTimeMs,
@@ -23,6 +24,7 @@ abstract class GameStarted extends _il2as5qe.RoomEvent
 
   factory GameStarted({
     required int seq,
+    String? word,
     required int endsAtServerTimeMs,
     required int remainingMs,
     required int serverTimeMs,
@@ -31,11 +33,17 @@ abstract class GameStarted extends _il2as5qe.RoomEvent
   factory GameStarted.fromJson(Map<String, dynamic> jsonSerialization) {
     return GameStarted(
       seq: jsonSerialization['seq'] as int,
+      word: jsonSerialization['word'] as String?,
       endsAtServerTimeMs: jsonSerialization['endsAtServerTimeMs'] as int,
       remainingMs: jsonSerialization['remainingMs'] as int,
       serverTimeMs: jsonSerialization['serverTimeMs'] as int,
     );
   }
+
+  /// Word picked by the server for this round; visible to everyone in the
+  /// shared-canvas and solo-canvas modes. Null in pick-and-guess, where the
+  /// drawer receives a private word choice instead.
+  String? word;
 
   int endsAtServerTimeMs;
 
@@ -49,6 +57,7 @@ abstract class GameStarted extends _il2as5qe.RoomEvent
   @_isc.useResult
   GameStarted copyWith({
     int? seq,
+    String? word,
     int? endsAtServerTimeMs,
     int? remainingMs,
     int? serverTimeMs,
@@ -58,6 +67,7 @@ abstract class GameStarted extends _il2as5qe.RoomEvent
     return {
       '__className__': 'GameStarted',
       'seq': seq,
+      if (word != null) 'word': word,
       'endsAtServerTimeMs': endsAtServerTimeMs,
       'remainingMs': remainingMs,
       'serverTimeMs': serverTimeMs,
@@ -69,6 +79,7 @@ abstract class GameStarted extends _il2as5qe.RoomEvent
     return {
       '__className__': 'GameStarted',
       'seq': seq,
+      if (word != null) 'word': word,
       'endsAtServerTimeMs': endsAtServerTimeMs,
       'remainingMs': remainingMs,
       'serverTimeMs': serverTimeMs,
@@ -84,11 +95,13 @@ abstract class GameStarted extends _il2as5qe.RoomEvent
 class _GameStartedImpl extends GameStarted {
   _GameStartedImpl({
     required int seq,
+    String? word,
     required int endsAtServerTimeMs,
     required int remainingMs,
     required int serverTimeMs,
   }) : super._(
          seq: seq,
+         word: word,
          endsAtServerTimeMs: endsAtServerTimeMs,
          remainingMs: remainingMs,
          serverTimeMs: serverTimeMs,
@@ -100,12 +113,14 @@ class _GameStartedImpl extends GameStarted {
   @override
   GameStarted copyWith({
     int? seq,
+    Object? word = _Undefined,
     int? endsAtServerTimeMs,
     int? remainingMs,
     int? serverTimeMs,
   }) {
     return GameStarted(
       seq: seq ?? this.seq,
+      word: word is String? ? word : this.word,
       endsAtServerTimeMs: endsAtServerTimeMs ?? this.endsAtServerTimeMs,
       remainingMs: remainingMs ?? this.remainingMs,
       serverTimeMs: serverTimeMs ?? this.serverTimeMs,

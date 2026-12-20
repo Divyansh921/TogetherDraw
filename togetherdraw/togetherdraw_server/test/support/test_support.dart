@@ -3,7 +3,9 @@ import 'dart:math';
 import 'package:test/test.dart';
 import 'package:togetherdraw_server/src/generated/protocol.dart';
 import 'package:togetherdraw_server/src/rooms/join_rate_limiter.dart';
+import 'package:togetherdraw_server/src/rooms/room_rules.dart';
 import 'package:togetherdraw_server/src/rooms/room_service.dart';
+import 'package:togetherdraw_server/src/round/round_scorer.dart';
 
 /// Controllable clock for expiry and rate-limit tests.
 class FakeClock {
@@ -50,21 +52,31 @@ class ScriptedRandom implements Random {
 RoomService buildService({
   FakeClock? clock,
   Random? codeRandom,
+  Random? wordRandom,
+  Random? turnRandom,
   JoinRateLimiter? joinRateLimiter,
   RoomEventPublisher? eventPublisher,
+  RoundScorer? scorer,
+  SoloDrawingScorer? soloScorer,
   Duration inactivityTimeout = const Duration(minutes: 30),
   Duration sweepInterval = const Duration(minutes: 1),
   Duration timerSyncInterval = const Duration(seconds: 1),
+  Duration gracePeriod = roundGracePeriod,
   bool enableTimers = false,
 }) {
   return RoomService(
     codeRandom: codeRandom ?? ScriptedRandom(List.generate(200, (i) => i + 1)),
+    wordRandom: wordRandom ?? ScriptedRandom(List.generate(200, (i) => i)),
+    turnRandom: turnRandom,
     clock: clock?.now,
     joinRateLimiter: joinRateLimiter,
     eventPublisher: eventPublisher ?? (_, _) {},
+    scorer: scorer,
+    soloScorer: soloScorer,
     inactivityTimeout: inactivityTimeout,
     sweepInterval: sweepInterval,
     timerSyncInterval: timerSyncInterval,
+    gracePeriod: gracePeriod,
     enableTimers: enableTimers,
   );
 }

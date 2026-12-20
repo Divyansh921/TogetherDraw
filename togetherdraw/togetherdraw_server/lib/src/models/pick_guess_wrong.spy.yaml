@@ -1,0 +1,9 @@
+### A wrong guess, broadcast to everyone as plain text after profanity masking
+### and length capping. A guess equal to the secret word never reaches this
+### event.
+class: PickGuessWrong
+extends: RoomEvent
+fields:
+  playerId: UuidValue
+  nickname: String
+  text: String

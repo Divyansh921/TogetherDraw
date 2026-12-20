@@ -1,0 +1,6 @@
+### A player undid their own last stroke.
+class: StrokeUndone
+extends: RoomEvent
+fields:
+  strokeId: String
+  playerId: UuidValue

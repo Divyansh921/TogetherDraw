@@ -1,0 +1,5 @@
+### One raw pointer sample in normalized canvas coordinates (0..1 on both axes).
+class: StrokePoint
+fields:
+  x: double
+  y: double

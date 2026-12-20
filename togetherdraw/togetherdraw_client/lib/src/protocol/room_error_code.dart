@@ -13,6 +13,19 @@
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 
 /// Machine-readable reason a room request was rejected.
+/// `invalidStroke` covers a malformed, oversized or out-of-sequence stroke
+/// batch. `nothingToUndo` means this player has no stroke left to undo.
+/// `roundClosed` means the grace period is over and the canvas is frozen.
+/// `invalidUpload` covers a PNG that fails the magic-byte or size check.
+/// `alreadyUploaded` means this player already uploaded this round.
+/// `uploadClosed` means the upload window is not open.
+/// `invalidCycles` means pick-and-guess cycles are outside 1..3.
+/// `notEnoughPlayers` means pick-and-guess needs at least two players.
+/// `notDrawer` means only the current drawer may perform this action.
+/// `choiceClosed` means the 15 s word choice window is no longer open.
+/// `invalidWordChoice` means the word was not one of the three offered.
+/// `invalidGuess` means the guess was empty or longer than 200 characters.
+/// `cannotGuess` means the drawer or an already-correct player tried to guess.
 enum RoomErrorCode implements _isc.SerializableModel {
   invalidNickname,
   invalidDuration,
@@ -25,7 +38,20 @@ enum RoomErrorCode implements _isc.SerializableModel {
   playerNotFound,
   cannotKickHost,
   invalidRoomState,
-  rateLimited;
+  rateLimited,
+  invalidStroke,
+  nothingToUndo,
+  roundClosed,
+  invalidUpload,
+  alreadyUploaded,
+  uploadClosed,
+  invalidCycles,
+  notEnoughPlayers,
+  notDrawer,
+  choiceClosed,
+  invalidWordChoice,
+  invalidGuess,
+  cannotGuess;
 
   static RoomErrorCode fromJson(String name) {
     switch (name) {
@@ -53,6 +79,32 @@ enum RoomErrorCode implements _isc.SerializableModel {
         return RoomErrorCode.invalidRoomState;
       case 'rateLimited':
         return RoomErrorCode.rateLimited;
+      case 'invalidStroke':
+        return RoomErrorCode.invalidStroke;
+      case 'nothingToUndo':
+        return RoomErrorCode.nothingToUndo;
+      case 'roundClosed':
+        return RoomErrorCode.roundClosed;
+      case 'invalidUpload':
+        return RoomErrorCode.invalidUpload;
+      case 'alreadyUploaded':
+        return RoomErrorCode.alreadyUploaded;
+      case 'uploadClosed':
+        return RoomErrorCode.uploadClosed;
+      case 'invalidCycles':
+        return RoomErrorCode.invalidCycles;
+      case 'notEnoughPlayers':
+        return RoomErrorCode.notEnoughPlayers;
+      case 'notDrawer':
+        return RoomErrorCode.notDrawer;
+      case 'choiceClosed':
+        return RoomErrorCode.choiceClosed;
+      case 'invalidWordChoice':
+        return RoomErrorCode.invalidWordChoice;
+      case 'invalidGuess':
+        return RoomErrorCode.invalidGuess;
+      case 'cannotGuess':
+        return RoomErrorCode.cannotGuess;
       default:
         throw ArgumentError(
           'Value "$name" cannot be converted to "RoomErrorCode"',
