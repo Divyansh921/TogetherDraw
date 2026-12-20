@@ -33,6 +33,67 @@ void main() {
     tearDown(RoomService.instance.reset);
 
     test(
+      'rejects PNG uploads above the cap and accepts the exact size cap',
+      () async {
+        final original = RoomService.instance;
+        final clock = FakeClock();
+        final service = buildService(
+          clock: clock,
+          wordRandom: ScriptedRandom([5]),
+        );
+        RoomService.instance = service;
+        addTearDown(() {
+          service.reset();
+          RoomService.instance = original;
+          original.reset();
+        });
+
+        final host = await endpoints.room.createRoom(
+          sessionBuilder,
+          'Host',
+          GameMode.soloCanvasAi,
+          60,
+        );
+        await endpoints.room.startGame(
+          sessionBuilder,
+          host.room.code,
+          host.playerToken,
+        );
+        clock.advance(const Duration(seconds: 60));
+
+        final oversized = Uint8List(maxSoloPngBytes + 1)
+          ..setRange(0, 8, const [137, 80, 78, 71, 13, 10, 26, 10]);
+        await expectLater(
+          endpoints.room.submitSoloDrawing(
+            sessionBuilder,
+            host.room.code,
+            host.playerToken,
+            ByteData.sublistView(oversized),
+          ),
+          throwsRoomError(RoomErrorCode.invalidUpload),
+        );
+
+        final atLimit = Uint8List(maxSoloPngBytes)
+          ..setRange(0, 8, const [137, 80, 78, 71, 13, 10, 26, 10]);
+        await endpoints.room.submitSoloDrawing(
+          sessionBuilder,
+          host.room.code,
+          host.playerToken,
+          ByteData.sublistView(atLimit),
+        );
+        await expectLater(
+          endpoints.room.submitSoloDrawing(
+            sessionBuilder,
+            host.room.code,
+            host.playerToken,
+            ByteData.sublistView(atLimit),
+          ),
+          throwsRoomError(RoomErrorCode.alreadyUploaded),
+        );
+      },
+    );
+
+    test(
       'watchers see GameEnded, SoloScoringStarted and the sorted SoloGalleryReady after uploads; uploads are validated and one per player',
       () async {
         final original = RoomService.instance;

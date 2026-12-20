@@ -20,6 +20,73 @@ void main() {
     tearDown(RoomService.instance.reset);
 
     test(
+      'concurrent guesses from one player are rate-limited at the endpoint',
+      () async {
+        final original = RoomService.instance;
+        final clock = FakeClock();
+        final service = buildService(
+          clock: clock,
+          wordRandom: ScriptedRandom([
+            roundWords.indexOf('banana'),
+            0,
+            0,
+            ...List<int>.filled(20, 0),
+          ]),
+          turnRandom: ScriptedRandom([1, ...List<int>.filled(20, 1)]),
+        );
+        RoomService.instance = service;
+        addTearDown(() {
+          service.reset();
+          RoomService.instance = original;
+          original.reset();
+        });
+
+        final host = await endpoints.room.createRoom(
+          sessionBuilder,
+          'Host',
+          GameMode.pickAndGuess,
+          60,
+        );
+        final guest = await endpoints.room.joinRoom(
+          sessionBuilder,
+          host.room.code,
+          'Guest',
+        );
+        await endpoints.room.startGame(
+          sessionBuilder,
+          host.room.code,
+          host.playerToken,
+        );
+        await endpoints.room.choosePickWord(
+          sessionBuilder,
+          host.room.code,
+          host.playerToken,
+          'banana',
+        );
+
+        Future<bool?> submit(String guess) async {
+          try {
+            return await endpoints.room.submitGuess(
+              sessionBuilder,
+              host.room.code,
+              guest.playerToken,
+              guess,
+            );
+          } on RoomException catch (error) {
+            expect(error.error, RoomErrorCode.rateLimited);
+            return null;
+          }
+        }
+
+        final results = await Future.wait([
+          for (var index = 0; index < 12; index++) submit('wrong-$index'),
+        ]);
+        expect(results.whereType<bool>(), [false]);
+        expect(results.where((result) => result == null), hasLength(11));
+      },
+    );
+
+    test(
       'a correct guess is announced without the guess text and the secret never reaches other watchers before the reveal',
       () async {
         final original = RoomService.instance;

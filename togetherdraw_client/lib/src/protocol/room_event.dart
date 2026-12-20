@@ -29,24 +29,24 @@ part 'game_ended.dart';
 part 'game_started.dart';
 part 'host_changed.dart';
 part 'mode_changed.dart';
+part 'pick_choice_started.dart';
+part 'pick_cycles_changed.dart';
+part 'pick_game_ended.dart';
+part 'pick_guess_correct.dart';
+part 'pick_guess_wrong.dart';
+part 'pick_round_ended.dart';
+part 'pick_word_chosen.dart';
 part 'player_joined.dart';
 part 'player_kicked.dart';
 part 'player_left.dart';
 part 'room_ended.dart';
 part 'room_snapshot.dart';
 part 'round_scored.dart';
+part 'solo_gallery_ready.dart';
+part 'solo_scoring_started.dart';
 part 'stroke_batch_applied.dart';
 part 'stroke_undone.dart';
 part 'timer_sync.dart';
-part 'solo_gallery_ready.dart';
-part 'solo_scoring_started.dart';
-part 'pick_choice_started.dart';
-part 'pick_word_chosen.dart';
-part 'pick_guess_wrong.dart';
-part 'pick_guess_correct.dart';
-part 'pick_cycles_changed.dart';
-part 'pick_game_ended.dart';
-part 'pick_round_ended.dart';
 
 sealed class RoomEvent
     implements _isc.SerializableModel, _isc.ProtocolSerialization {

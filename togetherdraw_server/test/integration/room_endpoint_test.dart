@@ -261,7 +261,7 @@ void main() {
 
     group('host-only actions', () {
       test(
-        'when a non-host calls start, changeMode, kick or end then the server rejects them',
+        'when a non-host calls host-only actions then the server rejects them',
         () async {
           final host = await createRoom();
           final guest = await joinRoom(host.room.code, nickname: 'Guest');
@@ -293,6 +293,19 @@ void main() {
             endpoints.room.endRoom(sessionBuilder, code, guest.playerToken),
             throwsRoomError(RoomErrorCode.notHost),
           );
+          await expectLater(
+            endpoints.room.clearCanvas(sessionBuilder, code, guest.playerToken),
+            throwsRoomError(RoomErrorCode.notHost),
+          );
+          await expectLater(
+            endpoints.room.setPickAndGuessCycles(
+              sessionBuilder,
+              code,
+              guest.playerToken,
+              2,
+            ),
+            throwsRoomError(RoomErrorCode.notHost),
+          );
 
           final snapshot = await joinRoom(
             code,
@@ -317,6 +330,23 @@ void main() {
           );
           await expectLater(
             endpoints.room.endRoom(sessionBuilder, code, ''),
+            throwsRoomError(RoomErrorCode.invalidToken),
+          );
+          await expectLater(
+            endpoints.room.clearCanvas(
+              sessionBuilder,
+              code,
+              'forged-token',
+            ),
+            throwsRoomError(RoomErrorCode.invalidToken),
+          );
+          await expectLater(
+            endpoints.room.setPickAndGuessCycles(
+              sessionBuilder,
+              code,
+              'forged-token',
+              2,
+            ),
             throwsRoomError(RoomErrorCode.invalidToken),
           );
         },

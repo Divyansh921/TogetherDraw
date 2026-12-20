@@ -11,8 +11,7 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:serverpod/protocol.dart' as _isp;
-import 'package:serverpod/serverpod.dart' as _is;
+import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'canvas_stroke.dart' as _iuy645aa;
 import 'game_mode.dart' as _idsugxt8;
 import 'pick_and_guess_stage.dart' as _i5llsg4c;
@@ -49,9 +48,10 @@ export 'solo_gallery_entry.dart';
 export 'stroke_batch_input.dart';
 export 'stroke_point.dart';
 export 'stroke_tool.dart';
+export 'client.dart';
 
-class Protocol extends _is.DatabaseSerializationManager
-    implements _is.DatabaseProtocolDeserializationProvider {
+class Protocol extends _isc.SerializationManager
+    implements _isc.ProtocolDeserializationProvider {
   Protocol._();
 
   factory Protocol() => _instance;
@@ -59,100 +59,100 @@ class Protocol extends _is.DatabaseSerializationManager
   static final Protocol _instance = Protocol._();
 
   @override
-  _is.ProtocolDeserialization get deserializationMetadata =>
-      _is.ProtocolDeserialization.cached(
+  _isc.ProtocolDeserialization get deserializationMetadata =>
+      _isc.ProtocolDeserialization.cached(
         this,
         types: const [
-          _is.getType<_iruib8ha.CanvasCleared>,
-          _is.getType<_iuy645aa.CanvasStroke>,
-          _is.getType<_iruib8ha.GameEnded>,
-          _is.getType<_idsugxt8.GameMode>,
-          _is.getType<_iruib8ha.GameStarted>,
-          _is.getType<_iruib8ha.HostChanged>,
-          _is.getType<_iruib8ha.ModeChanged>,
-          _is.getType<_i5llsg4c.PickAndGuessStage>,
-          _is.getType<_iju03hql.PickAndGuessTurn>,
-          _is.getType<_iruib8ha.PickChoiceStarted>,
-          _is.getType<_iruib8ha.PickCyclesChanged>,
-          _is.getType<_iruib8ha.PickGameEnded>,
-          _is.getType<_iruib8ha.PickGuessCorrect>,
-          _is.getType<_iruib8ha.PickGuessWrong>,
-          _is.getType<_ipti87kk.PickRoundEndReason>,
-          _is.getType<_iruib8ha.PickRoundEnded>,
-          _is.getType<_iruib8ha.PickWordChosen>,
-          _is.getType<_imuqra0a.Player>,
-          _is.getType<_iruib8ha.PlayerJoined>,
-          _is.getType<_iruib8ha.PlayerKicked>,
-          _is.getType<_iruib8ha.PlayerLeft>,
-          _is.getType<_iy0kuuda.PlayerScore>,
-          _is.getType<_ieflxecy.Room>,
-          _is.getType<_iruib8ha.RoomEnded>,
-          _is.getType<_irqiw4zg.RoomErrorCode>,
-          _is.getType<_iruib8ha.RoomSnapshot>,
-          _is.getType<_iruib8ha.RoundScored>,
-          _is.getType<_iruib8ha.StrokeBatchApplied>,
-          _is.getType<_iruib8ha.StrokeUndone>,
-          _is.getType<_iruib8ha.TimerSync>,
-          _is.getType<_iruib8ha.SoloGalleryReady>,
-          _is.getType<_iruib8ha.SoloScoringStarted>,
-          _is.getType<_izjkwir9.RoomException>,
-          _is.getType<_ih14k0ra.RoomPhase>,
-          _is.getType<_izjhgoj0.RoomSession>,
-          _is.getType<_ikbnicmm.RoundResult>,
-          _is.getType<_ifi3w8te.SoloGalleryEntry>,
-          _is.getType<_idfitil7.StrokeBatchInput>,
-          _is.getType<_ik9dwtyt.StrokePoint>,
-          _is.getType<_i3xak7f5.StrokeTool>,
-          _is.getType<_iruib8ha.CanvasCleared?>,
-          _is.getType<_iuy645aa.CanvasStroke?>,
-          _is.getType<_iruib8ha.GameEnded?>,
-          _is.getType<_idsugxt8.GameMode?>,
-          _is.getType<_iruib8ha.GameStarted?>,
-          _is.getType<_iruib8ha.HostChanged?>,
-          _is.getType<_iruib8ha.ModeChanged?>,
-          _is.getType<_i5llsg4c.PickAndGuessStage?>,
-          _is.getType<_iju03hql.PickAndGuessTurn?>,
-          _is.getType<_iruib8ha.PickChoiceStarted?>,
-          _is.getType<_iruib8ha.PickCyclesChanged?>,
-          _is.getType<_iruib8ha.PickGameEnded?>,
-          _is.getType<_iruib8ha.PickGuessCorrect?>,
-          _is.getType<_iruib8ha.PickGuessWrong?>,
-          _is.getType<_ipti87kk.PickRoundEndReason?>,
-          _is.getType<_iruib8ha.PickRoundEnded?>,
-          _is.getType<_iruib8ha.PickWordChosen?>,
-          _is.getType<_imuqra0a.Player?>,
-          _is.getType<_iruib8ha.PlayerJoined?>,
-          _is.getType<_iruib8ha.PlayerKicked?>,
-          _is.getType<_iruib8ha.PlayerLeft?>,
-          _is.getType<_iy0kuuda.PlayerScore?>,
-          _is.getType<_ieflxecy.Room?>,
-          _is.getType<_iruib8ha.RoomEnded?>,
-          _is.getType<_irqiw4zg.RoomErrorCode?>,
-          _is.getType<_iruib8ha.RoomSnapshot?>,
-          _is.getType<_iruib8ha.RoundScored?>,
-          _is.getType<_iruib8ha.StrokeBatchApplied?>,
-          _is.getType<_iruib8ha.StrokeUndone?>,
-          _is.getType<_iruib8ha.TimerSync?>,
-          _is.getType<_iruib8ha.SoloGalleryReady?>,
-          _is.getType<_iruib8ha.SoloScoringStarted?>,
-          _is.getType<_izjkwir9.RoomException?>,
-          _is.getType<_ih14k0ra.RoomPhase?>,
-          _is.getType<_izjhgoj0.RoomSession?>,
-          _is.getType<_ikbnicmm.RoundResult?>,
-          _is.getType<_ifi3w8te.SoloGalleryEntry?>,
-          _is.getType<_idfitil7.StrokeBatchInput?>,
-          _is.getType<_ik9dwtyt.StrokePoint?>,
-          _is.getType<_i3xak7f5.StrokeTool?>,
-          _is.getType<List<_ik9dwtyt.StrokePoint>>,
-          _is.getType<List<_is.UuidValue>>,
-          _is.getType<List<_iy0kuuda.PlayerScore>>,
-          _is.getType<List<_imuqra0a.Player>>,
-          _is.getType<List<_iuy645aa.CanvasStroke>>,
-          _is.getType<List<_ifi3w8te.SoloGalleryEntry>>,
-          _is.getType<List<String>>,
-          _is.getType<List<String>>,
+          _isc.getType<_iruib8ha.CanvasCleared>,
+          _isc.getType<_iuy645aa.CanvasStroke>,
+          _isc.getType<_iruib8ha.GameEnded>,
+          _isc.getType<_idsugxt8.GameMode>,
+          _isc.getType<_iruib8ha.GameStarted>,
+          _isc.getType<_iruib8ha.HostChanged>,
+          _isc.getType<_iruib8ha.ModeChanged>,
+          _isc.getType<_i5llsg4c.PickAndGuessStage>,
+          _isc.getType<_iju03hql.PickAndGuessTurn>,
+          _isc.getType<_iruib8ha.PickChoiceStarted>,
+          _isc.getType<_iruib8ha.PickCyclesChanged>,
+          _isc.getType<_iruib8ha.PickGameEnded>,
+          _isc.getType<_iruib8ha.PickGuessCorrect>,
+          _isc.getType<_iruib8ha.PickGuessWrong>,
+          _isc.getType<_ipti87kk.PickRoundEndReason>,
+          _isc.getType<_iruib8ha.PickRoundEnded>,
+          _isc.getType<_iruib8ha.PickWordChosen>,
+          _isc.getType<_imuqra0a.Player>,
+          _isc.getType<_iruib8ha.PlayerJoined>,
+          _isc.getType<_iruib8ha.PlayerKicked>,
+          _isc.getType<_iruib8ha.PlayerLeft>,
+          _isc.getType<_iy0kuuda.PlayerScore>,
+          _isc.getType<_ieflxecy.Room>,
+          _isc.getType<_iruib8ha.RoomEnded>,
+          _isc.getType<_irqiw4zg.RoomErrorCode>,
+          _isc.getType<_iruib8ha.RoomSnapshot>,
+          _isc.getType<_iruib8ha.RoundScored>,
+          _isc.getType<_iruib8ha.SoloGalleryReady>,
+          _isc.getType<_iruib8ha.SoloScoringStarted>,
+          _isc.getType<_iruib8ha.StrokeBatchApplied>,
+          _isc.getType<_iruib8ha.StrokeUndone>,
+          _isc.getType<_iruib8ha.TimerSync>,
+          _isc.getType<_izjkwir9.RoomException>,
+          _isc.getType<_ih14k0ra.RoomPhase>,
+          _isc.getType<_izjhgoj0.RoomSession>,
+          _isc.getType<_ikbnicmm.RoundResult>,
+          _isc.getType<_ifi3w8te.SoloGalleryEntry>,
+          _isc.getType<_idfitil7.StrokeBatchInput>,
+          _isc.getType<_ik9dwtyt.StrokePoint>,
+          _isc.getType<_i3xak7f5.StrokeTool>,
+          _isc.getType<_iruib8ha.CanvasCleared?>,
+          _isc.getType<_iuy645aa.CanvasStroke?>,
+          _isc.getType<_iruib8ha.GameEnded?>,
+          _isc.getType<_idsugxt8.GameMode?>,
+          _isc.getType<_iruib8ha.GameStarted?>,
+          _isc.getType<_iruib8ha.HostChanged?>,
+          _isc.getType<_iruib8ha.ModeChanged?>,
+          _isc.getType<_i5llsg4c.PickAndGuessStage?>,
+          _isc.getType<_iju03hql.PickAndGuessTurn?>,
+          _isc.getType<_iruib8ha.PickChoiceStarted?>,
+          _isc.getType<_iruib8ha.PickCyclesChanged?>,
+          _isc.getType<_iruib8ha.PickGameEnded?>,
+          _isc.getType<_iruib8ha.PickGuessCorrect?>,
+          _isc.getType<_iruib8ha.PickGuessWrong?>,
+          _isc.getType<_ipti87kk.PickRoundEndReason?>,
+          _isc.getType<_iruib8ha.PickRoundEnded?>,
+          _isc.getType<_iruib8ha.PickWordChosen?>,
+          _isc.getType<_imuqra0a.Player?>,
+          _isc.getType<_iruib8ha.PlayerJoined?>,
+          _isc.getType<_iruib8ha.PlayerKicked?>,
+          _isc.getType<_iruib8ha.PlayerLeft?>,
+          _isc.getType<_iy0kuuda.PlayerScore?>,
+          _isc.getType<_ieflxecy.Room?>,
+          _isc.getType<_iruib8ha.RoomEnded?>,
+          _isc.getType<_irqiw4zg.RoomErrorCode?>,
+          _isc.getType<_iruib8ha.RoomSnapshot?>,
+          _isc.getType<_iruib8ha.RoundScored?>,
+          _isc.getType<_iruib8ha.SoloGalleryReady?>,
+          _isc.getType<_iruib8ha.SoloScoringStarted?>,
+          _isc.getType<_iruib8ha.StrokeBatchApplied?>,
+          _isc.getType<_iruib8ha.StrokeUndone?>,
+          _isc.getType<_iruib8ha.TimerSync?>,
+          _isc.getType<_izjkwir9.RoomException?>,
+          _isc.getType<_ih14k0ra.RoomPhase?>,
+          _isc.getType<_izjhgoj0.RoomSession?>,
+          _isc.getType<_ikbnicmm.RoundResult?>,
+          _isc.getType<_ifi3w8te.SoloGalleryEntry?>,
+          _isc.getType<_idfitil7.StrokeBatchInput?>,
+          _isc.getType<_ik9dwtyt.StrokePoint?>,
+          _isc.getType<_i3xak7f5.StrokeTool?>,
+          _isc.getType<List<_ik9dwtyt.StrokePoint>>,
+          _isc.getType<List<_isc.UuidValue>>,
+          _isc.getType<List<_iy0kuuda.PlayerScore>>,
+          _isc.getType<List<_imuqra0a.Player>>,
+          _isc.getType<List<_iuy645aa.CanvasStroke>>,
+          _isc.getType<List<_ifi3w8te.SoloGalleryEntry>>,
+          _isc.getType<List<String>>,
+          _isc.getType<List<String>>,
         ],
-        modules: const [_isp.Protocol.new],
+        modules: const [],
         classNames: const [
           'CanvasCleared',
           'CanvasStroke',
@@ -181,11 +181,11 @@ class Protocol extends _is.DatabaseSerializationManager
           'RoomErrorCode',
           'RoomSnapshot',
           'RoundScored',
+          'SoloGalleryReady',
+          'SoloScoringStarted',
           'StrokeBatchApplied',
           'StrokeUndone',
           'TimerSync',
-          'SoloGalleryReady',
-          'SoloScoringStarted',
           'RoomException',
           'RoomPhase',
           'RoomSession',
@@ -197,15 +197,8 @@ class Protocol extends _is.DatabaseSerializationManager
         ],
       );
 
-  static List<_isp.TableDefinition> get targetTableDefinitions => [
-    ..._ownTableDefinitions,
-    ..._isp.Protocol.targetTableDefinitions,
-  ];
-
-  static List<_isp.TableDefinition> get _ownTableDefinitions => [];
-
   static String? getClassNameFromObjectJson(dynamic data) =>
-      _is.ProtocolDeserialization.readClassName(data);
+      _isc.ProtocolDeserialization.readClassName(data);
 
   @override
   T deserialize<T>(
@@ -213,7 +206,7 @@ class Protocol extends _is.DatabaseSerializationManager
     Type? t,
   ]) {
     t ??= T;
-    final rawDataClassName = _is.ProtocolDeserialization.readClassName(data);
+    final rawDataClassName = _isc.ProtocolDeserialization.readClassName(data);
     final dataClassName = rawDataClassName;
     if (dataClassName != null && dataClassName != getClassNameForType(t)) {
       try {
@@ -221,7 +214,7 @@ class Protocol extends _is.DatabaseSerializationManager
           'className': dataClassName,
           'data': data,
         });
-      } on _is.DeserializationClassNameNotFoundException catch (_) {
+      } on _isc.DeserializationClassNameNotFoundException catch (_) {
         // If the className is not recognized (e.g., older client receiving
         // data with a new subtype), fall back to deserializing without the
         // className, using the expected type T.
@@ -309,6 +302,12 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _iruib8ha.RoundScored) {
       return _iruib8ha.RoundScored.fromJson(data) as T;
     }
+    if (t == _iruib8ha.SoloGalleryReady) {
+      return _iruib8ha.SoloGalleryReady.fromJson(data) as T;
+    }
+    if (t == _iruib8ha.SoloScoringStarted) {
+      return _iruib8ha.SoloScoringStarted.fromJson(data) as T;
+    }
     if (t == _iruib8ha.StrokeBatchApplied) {
       return _iruib8ha.StrokeBatchApplied.fromJson(data) as T;
     }
@@ -317,12 +316,6 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _iruib8ha.TimerSync) {
       return _iruib8ha.TimerSync.fromJson(data) as T;
-    }
-    if (t == _iruib8ha.SoloGalleryReady) {
-      return _iruib8ha.SoloGalleryReady.fromJson(data) as T;
-    }
-    if (t == _iruib8ha.SoloScoringStarted) {
-      return _iruib8ha.SoloScoringStarted.fromJson(data) as T;
     }
     if (t == _izjkwir9.RoomException) {
       return _izjkwir9.RoomException.fromJson(data) as T;
@@ -348,142 +341,142 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _i3xak7f5.StrokeTool) {
       return _i3xak7f5.StrokeTool.fromJson(data) as T;
     }
-    if (t == _is.getType<_iruib8ha.CanvasCleared?>()) {
+    if (t == _isc.getType<_iruib8ha.CanvasCleared?>()) {
       return (data != null ? _iruib8ha.CanvasCleared.fromJson(data) : null)
           as T;
     }
-    if (t == _is.getType<_iuy645aa.CanvasStroke?>()) {
+    if (t == _isc.getType<_iuy645aa.CanvasStroke?>()) {
       return (data != null ? _iuy645aa.CanvasStroke.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_iruib8ha.GameEnded?>()) {
+    if (t == _isc.getType<_iruib8ha.GameEnded?>()) {
       return (data != null ? _iruib8ha.GameEnded.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_idsugxt8.GameMode?>()) {
+    if (t == _isc.getType<_idsugxt8.GameMode?>()) {
       return (data != null ? _idsugxt8.GameMode.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_iruib8ha.GameStarted?>()) {
+    if (t == _isc.getType<_iruib8ha.GameStarted?>()) {
       return (data != null ? _iruib8ha.GameStarted.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_iruib8ha.HostChanged?>()) {
+    if (t == _isc.getType<_iruib8ha.HostChanged?>()) {
       return (data != null ? _iruib8ha.HostChanged.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_iruib8ha.ModeChanged?>()) {
+    if (t == _isc.getType<_iruib8ha.ModeChanged?>()) {
       return (data != null ? _iruib8ha.ModeChanged.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_i5llsg4c.PickAndGuessStage?>()) {
+    if (t == _isc.getType<_i5llsg4c.PickAndGuessStage?>()) {
       return (data != null ? _i5llsg4c.PickAndGuessStage.fromJson(data) : null)
           as T;
     }
-    if (t == _is.getType<_iju03hql.PickAndGuessTurn?>()) {
+    if (t == _isc.getType<_iju03hql.PickAndGuessTurn?>()) {
       return (data != null ? _iju03hql.PickAndGuessTurn.fromJson(data) : null)
           as T;
     }
-    if (t == _is.getType<_iruib8ha.PickChoiceStarted?>()) {
+    if (t == _isc.getType<_iruib8ha.PickChoiceStarted?>()) {
       return (data != null ? _iruib8ha.PickChoiceStarted.fromJson(data) : null)
           as T;
     }
-    if (t == _is.getType<_iruib8ha.PickCyclesChanged?>()) {
+    if (t == _isc.getType<_iruib8ha.PickCyclesChanged?>()) {
       return (data != null ? _iruib8ha.PickCyclesChanged.fromJson(data) : null)
           as T;
     }
-    if (t == _is.getType<_iruib8ha.PickGameEnded?>()) {
+    if (t == _isc.getType<_iruib8ha.PickGameEnded?>()) {
       return (data != null ? _iruib8ha.PickGameEnded.fromJson(data) : null)
           as T;
     }
-    if (t == _is.getType<_iruib8ha.PickGuessCorrect?>()) {
+    if (t == _isc.getType<_iruib8ha.PickGuessCorrect?>()) {
       return (data != null ? _iruib8ha.PickGuessCorrect.fromJson(data) : null)
           as T;
     }
-    if (t == _is.getType<_iruib8ha.PickGuessWrong?>()) {
+    if (t == _isc.getType<_iruib8ha.PickGuessWrong?>()) {
       return (data != null ? _iruib8ha.PickGuessWrong.fromJson(data) : null)
           as T;
     }
-    if (t == _is.getType<_ipti87kk.PickRoundEndReason?>()) {
+    if (t == _isc.getType<_ipti87kk.PickRoundEndReason?>()) {
       return (data != null ? _ipti87kk.PickRoundEndReason.fromJson(data) : null)
           as T;
     }
-    if (t == _is.getType<_iruib8ha.PickRoundEnded?>()) {
+    if (t == _isc.getType<_iruib8ha.PickRoundEnded?>()) {
       return (data != null ? _iruib8ha.PickRoundEnded.fromJson(data) : null)
           as T;
     }
-    if (t == _is.getType<_iruib8ha.PickWordChosen?>()) {
+    if (t == _isc.getType<_iruib8ha.PickWordChosen?>()) {
       return (data != null ? _iruib8ha.PickWordChosen.fromJson(data) : null)
           as T;
     }
-    if (t == _is.getType<_imuqra0a.Player?>()) {
+    if (t == _isc.getType<_imuqra0a.Player?>()) {
       return (data != null ? _imuqra0a.Player.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_iruib8ha.PlayerJoined?>()) {
+    if (t == _isc.getType<_iruib8ha.PlayerJoined?>()) {
       return (data != null ? _iruib8ha.PlayerJoined.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_iruib8ha.PlayerKicked?>()) {
+    if (t == _isc.getType<_iruib8ha.PlayerKicked?>()) {
       return (data != null ? _iruib8ha.PlayerKicked.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_iruib8ha.PlayerLeft?>()) {
+    if (t == _isc.getType<_iruib8ha.PlayerLeft?>()) {
       return (data != null ? _iruib8ha.PlayerLeft.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_iy0kuuda.PlayerScore?>()) {
+    if (t == _isc.getType<_iy0kuuda.PlayerScore?>()) {
       return (data != null ? _iy0kuuda.PlayerScore.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_ieflxecy.Room?>()) {
+    if (t == _isc.getType<_ieflxecy.Room?>()) {
       return (data != null ? _ieflxecy.Room.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_iruib8ha.RoomEnded?>()) {
+    if (t == _isc.getType<_iruib8ha.RoomEnded?>()) {
       return (data != null ? _iruib8ha.RoomEnded.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_irqiw4zg.RoomErrorCode?>()) {
+    if (t == _isc.getType<_irqiw4zg.RoomErrorCode?>()) {
       return (data != null ? _irqiw4zg.RoomErrorCode.fromJson(data) : null)
           as T;
     }
-    if (t == _is.getType<_iruib8ha.RoomSnapshot?>()) {
+    if (t == _isc.getType<_iruib8ha.RoomSnapshot?>()) {
       return (data != null ? _iruib8ha.RoomSnapshot.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_iruib8ha.RoundScored?>()) {
+    if (t == _isc.getType<_iruib8ha.RoundScored?>()) {
       return (data != null ? _iruib8ha.RoundScored.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_iruib8ha.StrokeBatchApplied?>()) {
-      return (data != null ? _iruib8ha.StrokeBatchApplied.fromJson(data) : null)
-          as T;
-    }
-    if (t == _is.getType<_iruib8ha.StrokeUndone?>()) {
-      return (data != null ? _iruib8ha.StrokeUndone.fromJson(data) : null) as T;
-    }
-    if (t == _is.getType<_iruib8ha.TimerSync?>()) {
-      return (data != null ? _iruib8ha.TimerSync.fromJson(data) : null) as T;
-    }
-    if (t == _is.getType<_iruib8ha.SoloGalleryReady?>()) {
+    if (t == _isc.getType<_iruib8ha.SoloGalleryReady?>()) {
       return (data != null ? _iruib8ha.SoloGalleryReady.fromJson(data) : null)
           as T;
     }
-    if (t == _is.getType<_iruib8ha.SoloScoringStarted?>()) {
+    if (t == _isc.getType<_iruib8ha.SoloScoringStarted?>()) {
       return (data != null ? _iruib8ha.SoloScoringStarted.fromJson(data) : null)
           as T;
     }
-    if (t == _is.getType<_izjkwir9.RoomException?>()) {
+    if (t == _isc.getType<_iruib8ha.StrokeBatchApplied?>()) {
+      return (data != null ? _iruib8ha.StrokeBatchApplied.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iruib8ha.StrokeUndone?>()) {
+      return (data != null ? _iruib8ha.StrokeUndone.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iruib8ha.TimerSync?>()) {
+      return (data != null ? _iruib8ha.TimerSync.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_izjkwir9.RoomException?>()) {
       return (data != null ? _izjkwir9.RoomException.fromJson(data) : null)
           as T;
     }
-    if (t == _is.getType<_ih14k0ra.RoomPhase?>()) {
+    if (t == _isc.getType<_ih14k0ra.RoomPhase?>()) {
       return (data != null ? _ih14k0ra.RoomPhase.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_izjhgoj0.RoomSession?>()) {
+    if (t == _isc.getType<_izjhgoj0.RoomSession?>()) {
       return (data != null ? _izjhgoj0.RoomSession.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_ikbnicmm.RoundResult?>()) {
+    if (t == _isc.getType<_ikbnicmm.RoundResult?>()) {
       return (data != null ? _ikbnicmm.RoundResult.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_ifi3w8te.SoloGalleryEntry?>()) {
+    if (t == _isc.getType<_ifi3w8te.SoloGalleryEntry?>()) {
       return (data != null ? _ifi3w8te.SoloGalleryEntry.fromJson(data) : null)
           as T;
     }
-    if (t == _is.getType<_idfitil7.StrokeBatchInput?>()) {
+    if (t == _isc.getType<_idfitil7.StrokeBatchInput?>()) {
       return (data != null ? _idfitil7.StrokeBatchInput.fromJson(data) : null)
           as T;
     }
-    if (t == _is.getType<_ik9dwtyt.StrokePoint?>()) {
+    if (t == _isc.getType<_ik9dwtyt.StrokePoint?>()) {
       return (data != null ? _ik9dwtyt.StrokePoint.fromJson(data) : null) as T;
     }
-    if (t == _is.getType<_i3xak7f5.StrokeTool?>()) {
+    if (t == _isc.getType<_i3xak7f5.StrokeTool?>()) {
       return (data != null ? _i3xak7f5.StrokeTool.fromJson(data) : null) as T;
     }
     if (t == List<_ik9dwtyt.StrokePoint>) {
@@ -492,8 +485,8 @@ class Protocol extends _is.DatabaseSerializationManager
               .toList()
           as T;
     }
-    if (t == List<_is.UuidValue>) {
-      return (data as List).map((e) => deserialize<_is.UuidValue>(e)).toList()
+    if (t == List<_isc.UuidValue>) {
+      return (data as List).map((e) => deserialize<_isc.UuidValue>(e)).toList()
           as T;
     }
     if (t == List<_iy0kuuda.PlayerScore>) {
@@ -526,16 +519,6 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
-    final modules = deserializationMetadata.modulesForDeserialization(
-      t,
-      className: rawDataClassName,
-    );
-    for (final module in modules) {
-      try {
-        return module.deserialize<T>(data, t);
-      } on _is.DeserializationTypeNotFoundException catch (_) {}
-    }
-
     return super.deserialize<T>(data, t);
   }
 
@@ -568,11 +551,11 @@ class Protocol extends _is.DatabaseSerializationManager
       _irqiw4zg.RoomErrorCode => 'RoomErrorCode',
       _iruib8ha.RoomSnapshot => 'RoomSnapshot',
       _iruib8ha.RoundScored => 'RoundScored',
+      _iruib8ha.SoloGalleryReady => 'SoloGalleryReady',
+      _iruib8ha.SoloScoringStarted => 'SoloScoringStarted',
       _iruib8ha.StrokeBatchApplied => 'StrokeBatchApplied',
       _iruib8ha.StrokeUndone => 'StrokeUndone',
       _iruib8ha.TimerSync => 'TimerSync',
-      _iruib8ha.SoloGalleryReady => 'SoloGalleryReady',
-      _iruib8ha.SoloScoringStarted => 'SoloScoringStarted',
       _izjkwir9.RoomException => 'RoomException',
       _ih14k0ra.RoomPhase => 'RoomPhase',
       _izjhgoj0.RoomSession => 'RoomSession',
@@ -652,16 +635,16 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'RoomSnapshot';
       case _iruib8ha.RoundScored():
         return 'RoundScored';
+      case _iruib8ha.SoloGalleryReady():
+        return 'SoloGalleryReady';
+      case _iruib8ha.SoloScoringStarted():
+        return 'SoloScoringStarted';
       case _iruib8ha.StrokeBatchApplied():
         return 'StrokeBatchApplied';
       case _iruib8ha.StrokeUndone():
         return 'StrokeUndone';
       case _iruib8ha.TimerSync():
         return 'TimerSync';
-      case _iruib8ha.SoloGalleryReady():
-        return 'SoloGalleryReady';
-      case _iruib8ha.SoloScoringStarted():
-        return 'SoloScoringStarted';
       case _izjkwir9.RoomException():
         return 'RoomException';
       case _ih14k0ra.RoomPhase():
@@ -678,10 +661,6 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'StrokePoint';
       case _i3xak7f5.StrokeTool():
         return 'StrokeTool';
-    }
-    className = _isp.Protocol().getClassNameForObject(data);
-    if (className != null) {
-      return className.contains('.') ? className : 'serverpod.$className';
     }
     return null;
   }
@@ -773,6 +752,12 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName == 'RoundScored') {
       return deserialize<_iruib8ha.RoundScored>(data['data']);
     }
+    if (dataClassName == 'SoloGalleryReady') {
+      return deserialize<_iruib8ha.SoloGalleryReady>(data['data']);
+    }
+    if (dataClassName == 'SoloScoringStarted') {
+      return deserialize<_iruib8ha.SoloScoringStarted>(data['data']);
+    }
     if (dataClassName == 'StrokeBatchApplied') {
       return deserialize<_iruib8ha.StrokeBatchApplied>(data['data']);
     }
@@ -781,12 +766,6 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'TimerSync') {
       return deserialize<_iruib8ha.TimerSync>(data['data']);
-    }
-    if (dataClassName == 'SoloGalleryReady') {
-      return deserialize<_iruib8ha.SoloGalleryReady>(data['data']);
-    }
-    if (dataClassName == 'SoloScoringStarted') {
-      return deserialize<_iruib8ha.SoloScoringStarted>(data['data']);
     }
     if (dataClassName == 'RoomException') {
       return deserialize<_izjkwir9.RoomException>(data['data']);
@@ -812,32 +791,8 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName == 'StrokeTool') {
       return deserialize<_i3xak7f5.StrokeTool>(data['data']);
     }
-    if (dataClassName.startsWith('serverpod.')) {
-      return _isp.Protocol().deserializeByClassName({
-        ...data,
-        'className': dataClassName.substring(10),
-      });
-    }
     return super.deserializeByClassName(data);
   }
-
-  @override
-  _is.Table? getTableForType(Type t) {
-    {
-      var table = _isp.Protocol().getTableForType(t);
-      if (table != null) {
-        return table;
-      }
-    }
-    return null;
-  }
-
-  @override
-  List<_isp.TableDefinition> getTargetTableDefinitions() =>
-      targetTableDefinitions;
-
-  @override
-  List<_isp.TableDefinition> getOwnTableDefinitions() => _ownTableDefinitions;
 
   @override
   String getModuleName() => 'togetherdraw';
@@ -851,9 +806,6 @@ class Protocol extends _is.DatabaseSerializationManager
     if (record == null) {
       return null;
     }
-    try {
-      return _isp.Protocol().mapRecordToJson(record);
-    } catch (_) {}
     throw Exception('Unsupported record type ${record.runtimeType}');
   }
 }

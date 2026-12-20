@@ -29,10 +29,12 @@ dependencies:
   cupertino_icons: ^1.0.5
   flutter:
     sdk: flutter
+  flutter_riverpod: ^3.5.0
   google_fonts: ^8.1.0
   togetherdraw_client:
     path: ../togetherdraw_client
   serverpod_flutter: 4.2.0
+  wakelock_plus: ^1.8.2
 
 dev_dependencies:
   # Used for agents to drive the app through the Dart MCP
